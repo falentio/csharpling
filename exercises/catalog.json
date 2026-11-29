@@ -362,6 +362,41 @@
       "name": "threads3",
       "dir": "20_threads",
       "hint": "Task.Run takes the work itself. A lambda that builds the work without calling it queues a value, not the work."
+    },
+    {
+      "name": "analyzers1",
+      "dir": "22_analyzers",
+      "hint": "A private field that is assigned and never read is dead weight. The compiler warns about it, and this project turns warnings into errors."
+    },
+    {
+      "name": "analyzers2",
+      "dir": "22_analyzers",
+      "hint": "With nullability on, dereferencing something that may be null is an error. Prove it is not null, or handle the absence."
+    },
+    {
+      "name": "analyzers3",
+      "dir": "22_analyzers",
+      "hint": "Catching and rethrowing a new exception loses the original. Catch only what you can handle and let the rest pass through."
+    },
+    {
+      "name": "conversions1",
+      "dir": "23_conversions",
+      "hint": "An explicit cast is the author telling the compiler a conversion is safe. A narrowing one loses data, and the compiler needs the cast to allow it."
+    },
+    {
+      "name": "conversions2",
+      "dir": "23_conversions",
+      "hint": "int.Parse throws on anything that is not a number. TryParse reports whether it worked."
+    },
+    {
+      "name": "conversions3",
+      "dir": "23_conversions",
+      "hint": "ToString on a number uses the current culture. A decimal separator changes with it, so an explicit format is safer."
+    },
+    {
+      "name": "conversions4",
+      "dir": "23_conversions",
+      "hint": "An implicit conversion happens automatically only when it cannot lose information. int to long is safe; long to int is not."
     }
   ]
 }
