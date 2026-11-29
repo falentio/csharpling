@@ -17,12 +17,12 @@ internal static class TuiReplay
 
         Frame[] script =
         [
-            new(baseSnapshot, Overlay.None, Source(), []),
-            new(baseSnapshot, Overlay.None, Source(), []),
-            new(baseSnapshot with { Note = "one changed row" }, Overlay.None, Source(), []),
-            new(baseSnapshot, Overlay.HintOpen, Source(), []),
-            new(baseSnapshot, new Overlay.Jump("vari"), Source(), []),
-            new(baseSnapshot, Overlay.None, Source(), []),
+            new(baseSnapshot, Overlay.None, Source(), [], [], []),
+            new(baseSnapshot, Overlay.None, Source(), [], [], []),
+            new(baseSnapshot with { Note = "one changed row" }, Overlay.None, Source(), [], [], []),
+            new(baseSnapshot, Overlay.HintOpen, Source(), [], [], []),
+            new(baseSnapshot, new Overlay.Jump("vari"), Source(), [], [], []),
+            new(baseSnapshot, Overlay.None, Source(), [], [], []),
         ];
 
         for (var index = 0; index < script.Length; index++)

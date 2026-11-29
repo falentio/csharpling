@@ -13,7 +13,7 @@ internal static class TuiBench
     {
         var rounds = arguments.Count > 0 && int.TryParse(arguments[0], out var parsed) ? parsed : 20000;
         var snapshot = Build();
-        var frame = new Frame(snapshot, Overlay.None, Source(), []);
+        var frame = new Frame(snapshot, Overlay.None, Source(), [], [], []);
         var sink = new CountingTerminal();
         var renderer = new Renderer(sink, Palette.Ansi);
 

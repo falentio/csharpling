@@ -9,7 +9,9 @@ internal sealed record Frame(
     Snapshot Snapshot,
     Overlay Overlay,
     IReadOnlyList<string> Source,
-    IReadOnlyList<string> Solution);
+    IReadOnlyList<string> Solution,
+    IReadOnlyList<string> Welcome,
+    IReadOnlyList<string> Final);
 
 /// <summary>
 /// The learner's block as data. <see cref="Compose"/> is pure: the same frame and width give the same
@@ -110,8 +112,13 @@ internal static class Block
         Overlay.Hint => Pane("hint", [frame.Snapshot.Hint], Tone.Dim, width),
         Overlay.Solution => Pane("solution", frame.Solution, Tone.Dim, width),
         Overlay.Jump jump => [Line.Of($" jump to: {jump.Buffer}\u258f", Tone.Accent)],
+        Overlay.Welcome => Paragraph(frame.Welcome),
+        Overlay.Final => Paragraph(frame.Final),
         _ => Detail(frame, width),
     };
+
+    private static List<Line> Paragraph(IReadOnlyList<string> text) =>
+        [.. text.Select(line => Line.Of(line.Length == 0 ? string.Empty : $" {line}", Tone.Text))];
 
     /// <summary>
     /// The verdict's explanation. A compile error spends its rows on the first diagnostic's source line
@@ -219,6 +226,8 @@ internal static class Block
         Overlay.Hint => Line.Of(" press h to close the hint", Tone.Dim),
         Overlay.Solution => Line.Of(" press s to close the solution", Tone.Dim),
         Overlay.Jump => Line.Of(" type a name, enter to jump, esc to cancel", Tone.Dim),
+        Overlay.Welcome => Line.Of(" press any key to start", Tone.Accent),
+        Overlay.Final => Line.Of(" q to finish, or l for the map", Tone.Accent),
         _ => snapshot.Verdict switch
         {
             Verdict.Passed when snapshot.NextPath is null => Line.Of(" that was the last exercise. q to finish.", Tone.Accent),

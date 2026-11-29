@@ -48,6 +48,16 @@ internal abstract record Overlay
 
     public sealed record Solution : Overlay;
 
+    /// <summary>The catalog's welcome text, shown until the learner presses a key.</summary>
+    public static readonly Overlay WelcomeOpen = new Welcome();
+
+    public sealed record Welcome : Overlay;
+
+    /// <summary>The catalog's closing text, shown when the last exercise passes.</summary>
+    public static readonly Overlay FinalOpen = new Final();
+
+    public sealed record Final : Overlay;
+
     public sealed record Map(Cursor Cursor) : Overlay;
 
     public sealed record Jump(string Buffer) : Overlay;

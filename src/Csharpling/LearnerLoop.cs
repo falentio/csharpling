@@ -42,7 +42,7 @@ internal sealed class LearnerLoop : IDisposable
     private readonly Surface _surface;
 
     private FileWatcher? _watcher;
-    private Overlay _overlay = Overlay.None;
+    private Overlay _overlay = new Overlay.Welcome();
     private string _note = string.Empty;
     private Verdict _verdict = new Verdict.NotRun();
     private IReadOnlyList<string> _source = [];
@@ -132,6 +132,17 @@ internal sealed class LearnerLoop : IDisposable
 
     private void Handle(Press press)
     {
+        // The welcome is a greeting, not a gate: a key that means something still means it, so a
+        // script's first "q" quits instead of being spent dismissing a notice it never read.
+        if (_overlay is Overlay.Welcome)
+        {
+            _overlay = Overlay.None;
+            if (press.Character is not ('n' or 'p' or 'l' or 'h' or 's' or 'r' or ':' or 'q'))
+            {
+                return;
+            }
+        }
+
         switch (_overlay)
         {
             case Overlay.Jump jump:
@@ -165,6 +176,10 @@ internal sealed class LearnerLoop : IDisposable
                 if (_verdict.Passing)
                 {
                     Move(_session.Next());
+                    if (_session.DoneCount == _session.Exercises.Count)
+                    {
+                        _overlay = new Overlay.Final();
+                    }
                 }
                 else
                 {
@@ -367,7 +382,14 @@ internal sealed class LearnerLoop : IDisposable
             next,
             _note);
 
-        _surface.Draw(new Frame(snapshot, _overlay, _source, _solution), Map());
+        var frame = new Frame(
+            snapshot,
+            _overlay,
+            _source,
+            _solution,
+            [.. _session.Welcome.Split('\n')],
+            [.. _session.Final.Split('\n')]);
+        _surface.Draw(frame, Map());
     }
 
     private IReadOnlyList<MapRow> Map() =>
