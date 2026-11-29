@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RoslynBinDir Condition="'$(RoslynTargetsPath)' != ''">$(RoslynTargetsPath)/bincore</RoslynBinDir>
+    <RoslynBinDir Condition="'$(RoslynBinDir)' == ''">$(MSBuildBinPath)/Roslyn/bincore</RoslynBinDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeAnalysis">
+      <HintPath>$(RoslynBinDir)/Microsoft.CodeAnalysis.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Microsoft.CodeAnalysis.CSharp">
+      <HintPath>$(RoslynBinDir)/Microsoft.CodeAnalysis.CSharp.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../harness/Csharpling.Harness.csproj" />
+  </ItemGroup>
+
+</Project>

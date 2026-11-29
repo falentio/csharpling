@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="harness/Csharpling.Harness.csproj" />
+  <Project Path="src/Csharpling/Csharpling.csproj" />
+</Solution>
