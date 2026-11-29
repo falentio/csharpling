@@ -172,6 +172,51 @@
       "name": "strings4",
       "dir": "09_strings",
       "hint": "Substring's second argument is a count, not an end index."
+    },
+    {
+      "name": "namespaces1",
+      "dir": "10_namespaces",
+      "hint": "A type in a namespace is reached through that namespace, or through a using directive."
+    },
+    {
+      "name": "namespaces2",
+      "dir": "10_namespaces",
+      "hint": "Two types with the same name do not collide when a using alias says which one you mean."
+    },
+    {
+      "name": "dictionaries1",
+      "dir": "11_dictionaries",
+      "hint": "Indexing a dictionary with a key it does not hold throws. TryGetValue asks without throwing."
+    },
+    {
+      "name": "dictionaries2",
+      "dir": "11_dictionaries",
+      "hint": "Add refuses a key that is already there. The indexer replaces."
+    },
+    {
+      "name": "dictionaries3",
+      "dir": "11_dictionaries",
+      "hint": "A dictionary's keys are unordered. Sorting is a separate step, and it has to change what you do, not just what you read."
+    },
+    {
+      "name": "nulls1",
+      "dir": "12_nulls",
+      "hint": "A nullable value type is a different type from the value it may hold. Compare against null, not against a magic value."
+    },
+    {
+      "name": "nulls2",
+      "dir": "12_nulls",
+      "hint": "Nullability is on. A reference that may be null has to be proved not-null before it is used."
+    },
+    {
+      "name": "nulls3",
+      "dir": "12_nulls",
+      "hint": "The null-forgiving operator does not check anything; it only silences the compiler. The throw still happens."
+    },
+    {
+      "name": "nulls4",
+      "dir": "12_nulls",
+      "hint": "Value on a nullable with no value throws. Anything that reads the value has to decide what absence means first."
     }
   ]
 }
