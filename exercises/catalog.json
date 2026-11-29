@@ -252,6 +252,41 @@
       "name": "generics3",
       "dir": "14_generics",
       "hint": "Addition is not available on an unconstrained type parameter. A constraint has to promise it."
+    },
+    {
+      "name": "interfaces1",
+      "dir": "15_interfaces",
+      "hint": "A class that promises an interface has to implement every member of it, with a matching signature."
+    },
+    {
+      "name": "interfaces2",
+      "dir": "15_interfaces",
+      "hint": "An interface's member belongs to the interface. Calling it through the class does not find it."
+    },
+    {
+      "name": "interfaces3",
+      "dir": "15_interfaces",
+      "hint": "Two classes that share an interface can be treated the same way. Anything beyond the interface needs a cast."
+    },
+    {
+      "name": "interfaces4",
+      "dir": "15_interfaces",
+      "hint": "A default implementation runs only when the class does not provide its own. An empty override is still an override."
+    },
+    {
+      "name": "disposable1",
+      "dir": "16_disposable",
+      "hint": "A using statement needs a type that implements IDisposable. A class with a Close method is not enough."
+    },
+    {
+      "name": "disposable2",
+      "dir": "16_disposable",
+      "hint": "Dispose is what releases the resource, and the using block calls it exactly once, at the end."
+    },
+    {
+      "name": "disposable3",
+      "dir": "16_disposable",
+      "hint": "Work in a finally block runs on the way out of an exception, after a using block has already disposed. Read the order the log records."
     }
   ]
 }
