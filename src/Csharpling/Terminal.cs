@@ -1,0 +1,221 @@
+using System.Runtime.InteropServices;
+using System.Text;
+
+namespace Csharpling;
+
+/// <summary>
+/// Owns the process's terminal: the alternate screen, sizing, colour, and the restore that puts every
+/// one of those back. Two measured facts shape it.
+///
+/// First, <c>Console.ReadKey</c> leaves the tty at <c>-icanon -echo</c> and only repairs it on the path
+/// where the runtime unwinds normally. A SIGTERM, a SIGINT, or a SIGHUP kills the process while it is
+/// blocked in that call, and the pty stays uncooked, so the learner's next shell command runs blind.
+/// Only a termios snapshot taken before any key read can put it back, which is what
+/// <see cref="Restore"/> does.
+///
+/// Second, a signal handler that lets the default action proceed is torn down before its writes reach
+/// the driver. Cancelling the signal, restoring from managed code, then exiting is the sequence that
+/// actually lands.
+/// </summary>
+internal sealed class Terminal : IDisposable
+{
+    private const string EnterAlt = "\u001b[?1049h\u001b[?25l\u001b[?7l\u001b[0m";
+    private const string LeaveAlt = "\u001b[0m\u001b[?7h\u001b[?25h\u001b[?1049l";
+
+    private readonly Stream _output = Console.OpenStandardOutput();
+    private readonly nint _termios;
+    private readonly bool _haveTermios;
+    private readonly List<PosixSignalRegistration> _signals = [];
+    private bool _restored;
+    private bool _alternate;
+
+    private Terminal(bool rich, bool color, bool unicode)
+    {
+        Rich = rich;
+        Color = color && rich;
+        Unicode = unicode && rich;
+        _termios = Marshal.AllocHGlobal(256);
+        _haveTermios = !OperatingSystem.IsWindows() && Native.TcGetAttr(0, _termios) == 0;
+        if (rich)
+        {
+            Install();
+        }
+    }
+
+    /// <summary>True when the surface can be addressed, coloured, and restored. False means plain lines.</summary>
+    public bool Rich { get; }
+
+    public bool Color { get; }
+
+    public bool Unicode { get; }
+
+    /// <summary>
+    /// Picks the richest surface the environment can take without asking. A redirected stdout, a dumb
+    /// or missing TERM, or <c>NO_COLOR</c> in the environment means the plain path, which is what keeps
+    /// a piped run byte-clean and the test suite's output readable.
+    /// </summary>
+    public static Terminal Open()
+    {
+        var term = Environment.GetEnvironmentVariable("TERM") ?? string.Empty;
+        var dumb = Console.IsOutputRedirected
+            || Console.IsInputRedirected
+            || term is "" or "dumb" or "unknown";
+        var noColor = Environment.GetEnvironmentVariable("NO_COLOR") is { Length: > 0 };
+        var ascii = Environment.GetEnvironmentVariable("CSHARPLING_ASCII") is { Length: > 0 } || dumb;
+
+        return new Terminal(rich: !dumb, color: !noColor && !dumb, unicode: !ascii);
+    }
+
+    /// <summary>Rows and columns of the viewport, clamped so a nonsense ioctl cannot break the layout.</summary>
+    public (int Rows, int Columns) Size
+    {
+        get
+        {
+            if (Rich && !OperatingSystem.IsWindows() && Native.Ioctl(1, Native.TIOCGWINSZ, out var window) == 0
+                && window.Columns > 0 && window.Rows > 0)
+            {
+                return (Math.Clamp((int)window.Rows, 6, 200), Math.Clamp((int)window.Columns, 20, 400));
+            }
+
+            return Rich ? (24, 80) : (0, 0);
+        }
+    }
+
+    public void EnterAlternate()
+    {
+        if (!Rich || _alternate)
+        {
+            return;
+        }
+
+        _alternate = true;
+        Write(EnterAlt);
+    }
+
+    /// <summary>
+    /// Hands the learner's own screen back, contents and all, which is the reason the map borrows the
+    /// alternate screen instead of clearing the main one.
+    /// </summary>
+    public void LeaveAlternate()
+    {
+        if (!Rich || !_alternate)
+        {
+            return;
+        }
+
+        _alternate = false;
+        Write("[?1049l[?25l[?7l[0m");
+    }
+
+    /// <summary>Idempotent, and safe from a signal handler: Dispose, the signal path, and ProcessExit all call it.</summary>
+    public void Restore()
+    {
+        if (_restored)
+        {
+            return;
+        }
+
+        _restored = true;
+        if (!Rich)
+        {
+            return;
+        }
+
+        if (_haveTermios)
+        {
+            _ = Native.TcSetAttr(0, 0, _termios);
+        }
+
+        try
+        {
+            Write(LeaveAlt);
+            _output.Flush();
+        }
+        catch (IOException)
+        {
+        }
+
+        foreach (var signal in _signals)
+        {
+            signal.Dispose();
+        }
+
+        _signals.Clear();
+    }
+
+    /// <summary>One syscall per frame, whatever the row count. A frame that changed nothing never gets here.</summary>
+    public void Write(string text)
+    {
+        if (text.Length == 0)
+        {
+            return;
+        }
+
+        try
+        {
+            var bytes = Encoding.UTF8.GetBytes(text);
+            _output.Write(bytes, 0, bytes.Length);
+            _output.Flush();
+        }
+        catch (IOException)
+        {
+        }
+    }
+
+    public void Dispose()
+    {
+        Restore();
+        if (_haveTermios)
+        {
+            Marshal.FreeHGlobal(_termios);
+        }
+    }
+
+    private void Install()
+    {
+        if (!OperatingSystem.IsWindows())
+        {
+            foreach (var signal in new[] { PosixSignal.SIGTERM, PosixSignal.SIGINT, PosixSignal.SIGHUP })
+            {
+                _signals.Add(PosixSignalRegistration.Create(signal, OnSignal));
+            }
+        }
+
+        AppDomain.CurrentDomain.ProcessExit += (_, _) => Restore();
+        AppDomain.CurrentDomain.UnhandledException += (_, _) => Restore();
+    }
+
+    /// <summary>
+    /// Cancels the signal, restores, then exits from managed code. Letting the default action continue
+    /// tears the process down before the restore reaches the driver, which the pty probe measured.
+    /// </summary>
+    private void OnSignal(PosixSignalContext context)
+    {
+        context.Cancel = true;
+        Restore();
+        Environment.Exit(130);
+    }
+
+    private static class Native
+    {
+        public const nuint TIOCGWINSZ = 0x5413;
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct WinSize
+        {
+            public ushort Rows;
+            public ushort Columns;
+            public ushort PixelsX;
+            public ushort PixelsY;
+        }
+
+        [DllImport("libc", EntryPoint = "ioctl", SetLastError = true)]
+        public static extern int Ioctl(int fd, nuint request, out WinSize size);
+
+        [DllImport("libc", EntryPoint = "tcgetattr", SetLastError = true)]
+        public static extern int TcGetAttr(int fd, nint termios);
+
+        [DllImport("libc", EntryPoint = "tcsetattr", SetLastError = true)]
+        public static extern int TcSetAttr(int fd, int actions, nint termios);
+    }
+}

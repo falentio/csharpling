@@ -14,7 +14,7 @@ internal static class Program
         var repo = Repo.Locate(Environment.CurrentDirectory);
         if (args.Length == 0)
         {
-            return new InteractiveLoop(repo).Run();
+            return new LearnerLoop(repo).Run();
         }
 
         var command = args[0];

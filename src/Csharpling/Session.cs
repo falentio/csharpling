@@ -72,6 +72,18 @@ internal sealed class Session
         return true;
     }
 
+    /// <summary>An absolute move, for the map's enter key. Clamped rather than thrown: a cursor can outlive a catalog.</summary>
+    public bool GoTo(int index)
+    {
+        if (_catalog.Exercises.Count == 0)
+        {
+            return false;
+        }
+
+        Index = Math.Clamp(index, 0, _catalog.Exercises.Count - 1);
+        return true;
+    }
+
     public bool JumpTo(string query)
     {
         var index = _catalog.Exercises
@@ -93,6 +105,9 @@ internal sealed class Session
         new ExerciseRestorer(_repo, Pristine.Load(_repo), _progress).Restore(Current) == RestoreOutcome.Restored;
 
     public string Hint() => Current.Hint.Trim();
+
+    /// <summary>The exercise as the compiler sees it, so a diagnostic can quote the line it points at.</summary>
+    public ExerciseSource Source() => ExerciseSource.Load(_repo, _repo.ExerciseFile(Current));
 
     public string SolutionText() => File.ReadAllText(_repo.SolutionFile(Current));
 
