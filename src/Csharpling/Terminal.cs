@@ -8,10 +8,11 @@ namespace Csharpling;
 /// one of those back. Two measured facts shape it.
 ///
 /// First, <c>Console.ReadKey</c> leaves the tty at <c>-icanon -echo</c> and only repairs it on the path
-/// where the runtime unwinds normally. A SIGTERM, a SIGINT, or a SIGHUP kills the process while it is
-/// blocked in that call, and the pty stays uncooked, so the learner's next shell command runs blind.
-/// Only a termios snapshot taken before any key read can put it back, which is what
-/// <see cref="Restore"/> does.
+/// where the runtime unwinds normally. A SIGTERM or a SIGHUP kills the process while it is blocked in
+/// that call, and the pty stays uncooked, so the learner's next shell command runs blind. Only a
+/// termios snapshot taken before any key read can put it back, which is what <see cref="Restore"/> does.
+/// SIGINT was the exception until <see cref="ReceiveInterrupts"/> existed, and for a different reason:
+/// see its own remark.
 ///
 /// Second, a signal handler that lets the default action proceed is torn down before its writes reach
 /// the driver. Cancelling the signal, restoring from managed code, then exiting is the sequence that
@@ -23,6 +24,7 @@ internal sealed class Terminal : IDisposable, ITerminalOutput
     private const string LeaveAlt = "\u001b[0m\u001b[?7h\u001b[?25h\u001b[?1049l";
 
     private readonly Stream _output = Console.OpenStandardOutput();
+    private readonly nint _live;
     private readonly nint _termios;
     private readonly bool _haveTermios;
     private readonly List<PosixSignalRegistration> _signals = [];
@@ -42,6 +44,7 @@ internal sealed class Terminal : IDisposable, ITerminalOutput
         Color = color && rich;
         Unicode = unicode && rich;
         _termios = Marshal.AllocHGlobal(256);
+        _live = Marshal.AllocHGlobal(256);
         _haveTermios = !OperatingSystem.IsWindows() && Native.TcGetAttr(0, _termios) == 0;
         if (rich)
         {
@@ -161,6 +164,24 @@ internal sealed class Terminal : IDisposable, ITerminalOutput
     /// <summary>One syscall per frame, whatever the row count. A frame that changed nothing never gets here.</summary>
     void ITerminalOutput.Write(string text) => Write(text);
 
+    /// <summary>
+    /// Makes Ctrl-C reach the loop. The runtime leaves <c>ISIG</c> set, so the driver raises SIGINT and
+    /// strips the byte instead of delivering it, while our handler cancels SIGINT to do its own cleanup.
+    /// The two together swallow the keypress and the loop keeps running. Clearing <c>ISIG</c> for the
+    /// duration of the key read makes the byte arrive as 0x03, which <see cref="Keys"/> reads as a quit.
+    /// </summary>
+    public void ReceiveInterrupts()
+    {
+        if (!_haveTermios || Native.TcGetAttr(0, _live) != 0)
+        {
+            return;
+        }
+
+        var lflag = Marshal.ReadInt32(_live, LFlagOffset) & ~ISig;
+        Marshal.WriteInt32(_live, LFlagOffset, lflag);
+        _ = Native.TcSetAttr(0, 0, _live);
+    }
+
     public void Write(string text)
     {
         if (text.Length == 0)
@@ -185,6 +206,7 @@ internal sealed class Terminal : IDisposable, ITerminalOutput
         if (_haveTermios)
         {
             Marshal.FreeHGlobal(_termios);
+            Marshal.FreeHGlobal(_live);
         }
     }
 
@@ -212,6 +234,10 @@ internal sealed class Terminal : IDisposable, ITerminalOutput
         Restore();
         Environment.Exit(130);
     }
+
+    private const int LFlagOffset = 12;
+
+    private const int ISig = 0x1;
 
     private static class Native
     {

@@ -61,6 +61,7 @@ internal sealed class LearnerLoop : IDisposable
 
     public int Run()
     {
+        _terminal.ReceiveInterrupts();
         Watch();
         Check();
         Paint();
@@ -116,6 +117,8 @@ internal sealed class LearnerLoop : IDisposable
         {
             return Intent.Ticked.Instance;
         }
+
+        _terminal.ReceiveInterrupts();
 
         return _watcher.Wait(IdlePoll, _keys.Available) switch
         {
