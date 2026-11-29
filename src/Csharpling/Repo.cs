@@ -13,6 +13,8 @@ internal sealed class Repo(string root)
 
     public string ProgressPath { get; } = Path.Combine(Path.GetFullPath(root), ".csharpling", "progress.json");
 
+    public string PristinePath { get; } = Path.Combine(Path.GetFullPath(root), "exercises", "pristine.json");
+
     public string ToRelative(string absolutePath) =>
         Path.GetRelativePath(Root, Path.GetFullPath(absolutePath)).Replace('\\', '/');
 

@@ -35,7 +35,7 @@ internal static class Program
                 _ => Tool.Run(repo, args),
             };
         }
-        catch (Exception exception) when (exception is CheckerException or SdkLayoutException or CatalogException or ExecutorException or WorkerProtocolException or ProgressException)
+        catch (Exception exception) when (exception is CheckerException or SdkLayoutException or CatalogException or ExecutorException or WorkerProtocolException or ProgressException or PristineException)
         {
             Console.Error.WriteLine($"csharpling: {exception.Message}");
             return 2;

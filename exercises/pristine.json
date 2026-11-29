@@ -1,0 +1,435 @@
+{
+  "version": 1,
+  "exercises": [
+    {
+      "name": "intro1",
+      "dir": "00_intro",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this file does not compile. Read the compiler's message and fix the call.\nConsole.Writeline(\"Hello, C#!\");\n\nCheck.That(true, \"intro1 reached its check\");\n"
+    },
+    {
+      "name": "intro2",
+      "dir": "00_intro",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\nstring name = \"Ferris\";\n\n// TODO: the greeting does not compile. The name inside the braces is misspelled.\nConsole.WriteLine($\"Hello, {nmae}!\");\n\nCheck.Eq(name, \"Ferris\", \"the name must not change\");\n"
+    },
+    {
+      "name": "variables1",
+      "dir": "01_variables",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. The declaration has no value to take a type from.\nvar answer;\n\nanswer = 42;\n\nCheck.Eq(answer, 42, \"answer should be 42\");\n"
+    },
+    {
+      "name": "variables2",
+      "dir": "01_variables",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: fix the compile error. Something is used before it exists.\nConsole.WriteLine(greeting);\n\nstring greeting = \"hello\";\n\nCheck.Eq(greeting, \"hello\", \"greeting should be hello\");\n"
+    },
+    {
+      "name": "variables3",
+      "dir": "01_variables",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. One of these cannot be const.\nconst int secondsInAMinute = 60;\nint minutes = int.Parse(\"5\");\nconst int total = secondsInAMinute * minutes;\n\nCheck.Eq(total, 300, \"five minutes is 300 seconds\");\n"
+    },
+    {
+      "name": "variables4",
+      "dir": "01_variables",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and runs, but the average comes out wrong. The types decide the division.\nint total = 7;\nint count = 2;\n\ndouble average = total / count;\n\nCheck.Eq(average, 3.5, \"seven divided by two is three and a half\");\n"
+    },
+    {
+      "name": "functions1",
+      "dir": "02_functions",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. Read what the compiler says about returning a value.\nint Double(int value)\n{\n    value * 2;\n}\n\nCheck.Eq(Double(21), 42, \"doubling 21 is 42\");\n"
+    },
+    {
+      "name": "functions2",
+      "dir": "02_functions",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. One argument has the wrong type.\nint Square(int value) => value * value;\n\nstring input = \"7\";\n\nCheck.Eq(Square(input), 49, \"seven squared is 49\");\n"
+    },
+    {
+      "name": "functions3",
+      "dir": "02_functions",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and then fails. Sum(1) should be 1, not something enormous.\nint Sum(int upTo) => upTo + Sum(upTo - 1);\n\nCheck.Eq(Sum(1), 1, \"the sum of the numbers up to one\");\nCheck.Eq(Sum(4), 10, \"one plus two plus three plus four\");\n"
+    },
+    {
+      "name": "functions4",
+      "dir": "02_functions",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. The caller's variable never changes.\nint count = 0;\nAddOne(count);\n\nCheck.Eq(count, 1, \"count should be one after adding one\");\n\nvoid AddOne(int value)\n{\n    value = value + 1;\n}\n"
+    },
+    {
+      "name": "if1",
+      "dir": "03_if",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. Look at the operator inside the if.\nint temperature = 30;\n\nif (temperature = 30)\n{\n    Console.WriteLine(\"it is warm\");\n}\n\nCheck.Eq(temperature, 30, \"the temperature must not change\");\n"
+    },
+    {
+      "name": "if2",
+      "dir": "03_if",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and the branch never runs. Something is wrong with the condition.\nint age = 20;\nstring category = \"neither\";\n\nif (age >= 18 && age < 13)\n{\n    category = \"out of school or working\";\n}\n\nCheck.Eq(category, \"out of school or working\", \"twenty is an adult or a child, never neither\");\n"
+    },
+    {
+      "name": "if3",
+      "dir": "03_if",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. Order decides which branch a score hits.\nint score = 95;\nstring grade = \"\";\n\nif (score >= 60)\n{\n    grade = \"pass\";\n}\nelse if (score >= 90)\n{\n    grade = \"distinction\";\n}\n\nCheck.Eq(grade, \"distinction\", \"95 out of 100 is a distinction\");\n"
+    },
+    {
+      "name": "primitive_types1",
+      "dir": "04_primitive_types",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. Look at the quotes.\nchar initial = \"F\";\n\nCheck.Eq(initial, 'F', \"the initial is a single character\");\n"
+    },
+    {
+      "name": "primitive_types2",
+      "dir": "04_primitive_types",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. The type on the left cannot hold what is on the right.\nint share = 0.5;\n\nCheck.Eq(share, 0.5, \"half of a whole\");\n"
+    },
+    {
+      "name": "primitive_types3",
+      "dir": "04_primitive_types",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. Both operands are whole numbers, so the division is whole too.\nint passed = 7;\nint attempted = 2;\n\ndouble rate = passed / attempted;\n\nCheck.Eq(rate, 3.5, \"seven out of two\");\n"
+    },
+    {
+      "name": "primitive_types4",
+      "dir": "04_primitive_types",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. bool has exactly two values, and neither is 1.\nbool ready = 1;\n\nCheck.That(ready, \"ready is true\");\n"
+    },
+    {
+      "name": "arrays_lists1",
+      "dir": "05_arrays_lists",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and throws. Count the elements before you read the last one.\nint[] scores = [1, 2, 3];\n\nint last = scores[3];\n\nCheck.Eq(last, 3, \"the last score\");\n"
+    },
+    {
+      "name": "arrays_lists2",
+      "dir": "05_arrays_lists",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. The index is past the end, and an empty list has nothing at it.\nList<string> names = [];\n\nnames[0] = \"Ada\";\n\nCheck.Eq(names.Count, 1, \"one name\");\n"
+    },
+    {
+      "name": "arrays_lists3",
+      "dir": "05_arrays_lists",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and throws. The upper bound is one too far.\nint[] values = [10, 20, 30];\nint total = 0;\n\nfor (int index = 0; index <= values.Length; index++)\n{\n    total += values[index];\n}\n\nCheck.Eq(total, 60, \"the values add up to sixty\");\n"
+    },
+    {
+      "name": "value_reference1",
+      "dir": "06_value_reference",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. Both names point at the same array.\nint[] original = [1, 2, 3];\nint[] copy = original;\n\ncopy[0] = 99;\n\nCheck.Eq(original[0], 1, \"the original is untouched\");\n"
+    },
+    {
+      "name": "value_reference2",
+      "dir": "06_value_reference",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. Think about what Reset actually receives.\nvar counter = new Counter { Value = 5 };\nReset(counter);\n\nCheck.Eq(counter.Value, 0, \"reset put the counter back to zero\");\n\nvoid Reset(Counter target)\n{\n    target = new Counter();\n}\n\nsealed class Counter\n{\n    public int Value { get; set; }\n}\n"
+    },
+    {
+      "name": "value_reference3",
+      "dir": "06_value_reference",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. A Point is a value, so the assignment copies it.\nvar start = new Point(1, 1);\nvar end = start;\n\nend.X = 5;\n\nCheck.Eq(start.X, 1, \"the start did not move\");\n"
+    },
+    {
+      "name": "value_reference4",
+      "dir": "06_value_reference",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. Trim returns a new string.\nstring input = \"  padding  \";\ninput.Trim();\n\nCheck.Eq(input, \"padding\", \"the whitespace is gone\");\n"
+    },
+    {
+      "name": "structs1",
+      "dir": "07_structs",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. A required member was never set.\nvar book = new Book();\n\nCheck.Eq(book.Title, \"Dune\", \"the title\");\n\nsealed class Book\n{\n    public required string Title { get; init; }\n}\n"
+    },
+    {
+      "name": "structs2",
+      "dir": "07_structs",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. The property is init-only.\nvar point = new Point { X = 1, Y = 2 };\npoint.X = 5;\n\nCheck.Eq(point.X, 5, \"the point moved\");\n\nstruct Point\n{\n    public int X { get; init; }\n\n    public int Y { get; init; }\n}\n"
+    },
+    {
+      "name": "structs3",
+      "dir": "07_structs",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. == on two class instances compares references unless the type says otherwise.\nvar left = new Money(5, \"EUR\");\nvar right = new Money(5, \"EUR\");\n\nCheck.That(left == right, \"five euros is five euros\");\n\nsealed class Money(int amount, string currency)\n{\n    public int Amount { get; } = amount;\n\n    public string Currency { get; } = currency;\n}\n"
+    },
+    {
+      "name": "enums1",
+      "dir": "08_enums",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. The member has to be qualified.\nvar colour = Red;\n\nCheck.That(colour == TrafficLight.Red, \"red is red\");\n\nenum TrafficLight\n{\n    Red,\n    Amber,\n    Green,\n}\n"
+    },
+    {
+      "name": "enums2",
+      "dir": "08_enums",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. An enum value is not an int.\nColour colour = Colour.Green;\nint order = colour;\n\nCheck.Eq(order, 2, \"green comes third\");\n\nenum Colour\n{\n    Red,\n    Amber,\n    Green,\n}\n"
+    },
+    {
+      "name": "enums3",
+      "dir": "08_enums",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. The switch does not handle every member.\nColour colour = Colour.Green;\n\nstring instruction = colour switch\n{\n    Colour.Red => \"stop\",\n    Colour.Amber => \"wait\",\n};\n\nCheck.Eq(instruction, \"go\", \"green means go\");\n\nenum Colour\n{\n    Red,\n    Amber,\n    Green,\n}\n"
+    },
+    {
+      "name": "strings1",
+      "dir": "09_strings",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. The two strings differ in case.\nstring answer = \"Yes\";\n\nCheck.That(answer == \"yes\", \"yes is yes\");\n"
+    },
+    {
+      "name": "strings2",
+      "dir": "09_strings",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. The placeholder counting is off by one.\nstring name = \"Ada\";\nint year = 1843;\n\nstring line = string.Format(\"In {1}, {2} wrote the first program.\", year, name);\n\nCheck.Eq(line, \"In 1843, Ada wrote the first program.\", \"the sentence\");\n"
+    },
+    {
+      "name": "strings3",
+      "dir": "09_strings",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. Read what Join puts between the pieces.\nstring[] parts = [\"a\", \"b\", \"c\"];\n\nstring joined = string.Join(\"\", parts);\n\nCheck.Eq(joined, \"a, b, c\", \"three pieces joined with a comma and a space\");\n"
+    },
+    {
+      "name": "strings4",
+      "dir": "09_strings",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and throws. The count runs past the end of the string.\nstring word = \"csharpling\";\n\nstring middle = word.Substring(2, 9);\n\nCheck.Eq(middle, \"harpling\", \"everything after the cs\");\n"
+    },
+    {
+      "name": "namespaces1",
+      "dir": "10_namespaces",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. The type lives in a namespace nobody imported.\nvar stamp = new Clock();\n\nCheck.Eq(stamp.Now().Year, 2024, \"the stamp is from 2024\");\n\nnamespace Workshop\n{\n    public sealed class Clock\n    {\n        public DateTime Now() => new(2024, 1, 1);\n    }\n}\n"
+    },
+    {
+      "name": "namespaces2",
+      "dir": "10_namespaces",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. The two imported namespaces both define Tool.\nusing Workshop.Left;\nusing Workshop.Right;\n\nvar tool = new Tool();\n\nCheck.Eq(tool.Name(), \"left\", \"the left tool wins\");\n\nnamespace Workshop.Left\n{\n    public sealed class Tool\n    {\n        public string Name() => \"left\";\n    }\n}\n\nnamespace Workshop.Right\n{\n    public sealed class Tool\n    {\n        public string Name() => \"right\";\n    }\n}\n"
+    },
+    {
+      "name": "dictionaries1",
+      "dir": "11_dictionaries",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and throws. The key \"pear\" was never added.\nvar stock = new Dictionary<string, int> { [\"apple\"] = 3 };\n\nint pears = stock[\"pear\"];\n\nCheck.Eq(pears, 0, \"there are no pears in stock\");\n"
+    },
+    {
+      "name": "dictionaries2",
+      "dir": "11_dictionaries",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and throws. The key is already present.\nvar counts = new Dictionary<string, int>();\ncounts.Add(\"a\", 1);\ncounts.Add(\"a\", 2);\n\nCheck.Eq(counts[\"a\"], 2, \"the second write wins\");\n"
+    },
+    {
+      "name": "dictionaries3",
+      "dir": "11_dictionaries",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. A dictionary does not keep insertion order.\nvar ages = new Dictionary<string, int>\n{\n    [\"carol\"] = 30,\n    [\"alice\"] = 25,\n    [\"bob\"] = 20,\n};\n\nstring[] names = ages.Keys.ToArray();\n\nCheck.Eq(string.Join(\",\", names), \"alice,bob,carol\", \"names in alphabetical order\");\n"
+    },
+    {
+      "name": "nulls1",
+      "dir": "12_nulls",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. The nullable is used as if it were the plain type.\nint? score = null;\nint plain = score;\n\nCheck.Eq(plain, 0, \"no score means zero\");\n"
+    },
+    {
+      "name": "nulls2",
+      "dir": "12_nulls",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. Nullability is enabled, so the compiler sees the possible null.\nstring? name = null;\nint length = name.Length;\n\nCheck.Eq(length, 0, \"no name, no length\");\n"
+    },
+    {
+      "name": "nulls3",
+      "dir": "12_nulls",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and throws. The bang only hides the warning.\nstring? name = null;\nint length = name!.Length;\n\nCheck.Eq(length, 0, \"no name, no length\");\n"
+    },
+    {
+      "name": "nulls4",
+      "dir": "12_nulls",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and throws. There is no value in count, and Value refuses to invent one.\nint? count = null;\nint doubled = count.Value * 2;\n\nCheck.Eq(doubled, 0, \"nothing counted is nothing doubled\");\n"
+    },
+    {
+      "name": "exceptions1",
+      "dir": "13_exceptions",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and the exception escapes. The catch names the wrong type.\nstring text = \"not a number\";\nint value = 0;\n\ntry\n{\n    value = int.Parse(text);\n}\ncatch (IOException)\n{\n    value = -1;\n}\n\nCheck.Eq(value, -1, \"a bad number reads as minus one\");\n"
+    },
+    {
+      "name": "exceptions2",
+      "dir": "13_exceptions",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. Nothing sets the status when the parse throws.\nstring status = \"unknown\";\n\ntry\n{\n    int.Parse(\"bad\");\n    status = \"parsed\";\n}\ncatch (FormatException)\n{\n}\n\nCheck.Eq(status, \"failed\", \"a bad number is recorded as failed\");\n"
+    },
+    {
+      "name": "exceptions3",
+      "dir": "13_exceptions",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and the exception escapes. The throw and the catch disagree.\ntry\n{\n    Withdraw(100, 10);\n}\ncatch (ArgumentOutOfRangeException)\n{\n    Console.WriteLine(\"declined\");\n}\n\nCheck.That(true, \"the withdrawal was declined\");\n\nstatic void Withdraw(int amount, int balance)\n{\n    if (amount > balance)\n    {\n        throw new InvalidOperationException(\"insufficient funds\");\n    }\n}\n"
+    },
+    {
+      "name": "exceptions4",
+      "dir": "13_exceptions",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. Nothing here throws, so one of the appended words never happens.\nstring log = \"\";\n\ntry\n{\n    log += \"try \";\n}\ncatch (InvalidOperationException)\n{\n    log += \"catch \";\n}\nfinally\n{\n    log += \"finally \";\n}\n\nCheck.Eq(log, \"try catch finally \", \"without a throw the catch never runs\");\n"
+    },
+    {
+      "name": "generics1",
+      "dir": "14_generics",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. T has no Length to read.\nstatic int Count<T>(T value) => value.Length;\n\nCheck.Eq(Count(\"abcd\"), 4, \"four characters\");\n"
+    },
+    {
+      "name": "generics2",
+      "dir": "14_generics",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. TFirst and TSecond are unrelated, so no cast reconciles them.\nstatic TResult First<TFirst, TSecond, TResult>(TFirst first, TSecond second)\n{\n    return (TResult)(object)first;\n}\n\nCheck.Eq(First<int, string, int>(1, \"one\"), 1, \"the first of the two\");\n"
+    },
+    {
+      "name": "generics3",
+      "dir": "14_generics",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\nusing System.Numerics;\n\n// TODO: this does not compile. Nothing promises T can be added.\nstatic T Add<T>(T left, T right) => left + right;\n\nCheck.Eq(Add(1, 2), 3, \"one and two\");\n"
+    },
+    {
+      "name": "interfaces1",
+      "dir": "15_interfaces",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. The class promises more than it delivers.\nvar speaker = new Dog();\n\nCheck.Eq(speaker.Speak(), \"woof\", \"a dog speaks\");\n\ninterface IAnimal\n{\n    string Speak();\n}\n\nsealed class Dog : IAnimal\n{\n    public string Bark() => \"woof\";\n}\n"
+    },
+    {
+      "name": "interfaces2",
+      "dir": "15_interfaces",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. Say is not a member of Parrot, only of IAnimal.\nvar parrot = new Parrot();\n\nCheck.Eq(parrot.Say(), \"hello\", \"the parrot talks\");\n\ninterface IAnimal\n{\n    string Say();\n}\n\nsealed class Parrot : IAnimal\n{\n    string IAnimal.Say() => \"hello\";\n}\n"
+    },
+    {
+      "name": "interfaces3",
+      "dir": "15_interfaces",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. IAnimal has no Legs member.\nIAnimal animal = new Spider();\n\nCheck.Eq(animal.Legs, 8, \"a spider has eight legs\");\n\ninterface IAnimal\n{\n    string Name { get; }\n}\n\nsealed class Spider : IAnimal\n{\n    public string Name => \"spider\";\n\n    public int Legs => 8;\n}\n"
+    },
+    {
+      "name": "interfaces4",
+      "dir": "15_interfaces",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. The class replaced the default with an empty string.\nIAnimal animal = new Cat();\n\nCheck.Eq(animal.Speak(), \"generic noise\", \"the cat kept the default\");\n\ninterface IAnimal\n{\n    string Speak() => \"generic noise\";\n}\n\nsealed class Cat : IAnimal\n{\n    public string Speak() => \"\";\n}\n"
+    },
+    {
+      "name": "disposable1",
+      "dir": "16_disposable",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. Connection has no Dispose, so using has nothing to call.\nusing (var connection = new Connection())\n{\n    Console.WriteLine(connection.Name);\n}\n\nCheck.That(true, \"the connection opened and closed\");\n\nsealed class Connection\n{\n    public string Name => \"db\";\n\n    public void Close()\n    {\n    }\n}\n"
+    },
+    {
+      "name": "disposable2",
+      "dir": "16_disposable",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. Opening is not the same as releasing.\nvar handle = new Handle();\n\nCheck.That(handle.Released, \"the handle was released when the block ended\");\n\nsealed class Handle : IDisposable\n{\n    public bool Released { get; private set; }\n\n    public void Open() => Released = false;\n\n    public void Dispose() => Released = true;\n}\n"
+    },
+    {
+      "name": "disposable3",
+      "dir": "16_disposable",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. The order of the log is the lesson.\nvar log = new List<string>();\n\ntry\n{\n    using (var resource = new Resource(log))\n    {\n        log.Add(\"work\");\n    }\n\n    throw new InvalidOperationException(\"boom\");\n}\ncatch (InvalidOperationException)\n{\n    log.Add(\"caught\");\n}\n\nCheck.Eq(string.Join(\",\", log), \"work,caught,disposed\", \"the resource outlives the work\");\n\nsealed class Resource(List<string> log) : IDisposable\n{\n    public void Dispose() => log.Add(\"disposed\");\n}\n"
+    },
+    {
+      "name": "testing1",
+      "dir": "17_testing",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. The assertion does not match what the method returns.\nCheck.Eq(Absolute(-5), 5, \"the absolute value of minus five\");\n\nstatic int Absolute(int value) => value;\n"
+    },
+    {
+      "name": "testing2",
+      "dir": "17_testing",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails at the boundary. The method rejects a value it should accept.\nCheck.That(IsAdult(18), \"eighteen is an adult\");\nCheck.That(!IsAdult(17), \"seventeen is not\");\n\nstatic bool IsAdult(int age) => age > 18;\n"
+    },
+    {
+      "name": "testing3",
+      "dir": "17_testing",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. The assertion compares against a number the method never returns.\nCheck.Eq(Average([1, 2]), 2, \"one and two average to one and a half, rounded up\");\n\nstatic int Average(int[] values) => (int)values.Average();\n"
+    },
+    {
+      "name": "linq1",
+      "dir": "18_linq",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. The predicate picks the wrong half.\nint[] numbers = [1, 2, 3, 4];\n\nvar even = numbers.Where(number => number % 2 == 1);\n\nCheck.Eq(string.Join(\",\", even), \"2,4\", \"the even numbers\");\n"
+    },
+    {
+      "name": "linq2",
+      "dir": "18_linq",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. The sort key is the text, not the number.\nint[] values = [30, 10, 200];\n\nvar sorted = values.OrderBy(value => value.ToString());\n\nCheck.Eq(string.Join(\",\", sorted), \"10,30,200\", \"smallest first\");\n"
+    },
+    {
+      "name": "linq3",
+      "dir": "18_linq",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and throws. There is no first element.\nint[] values = [];\n\nint first = values.First();\n\nCheck.Eq(first, 0, \"an empty list has no first value\");\n"
+    },
+    {
+      "name": "linq4",
+      "dir": "18_linq",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. Join over a sequence of sequences does not flatten them.\nint[][] groups = [[1, 2], [3, 4]];\n\nvar flat = groups.Select(group => group);\n\nCheck.Eq(string.Join(\",\", flat), \"1,2,3,4\", \"everything in one row\");\n"
+    },
+    {
+      "name": "linq5",
+      "dir": "18_linq",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. The query has not run yet when the list is changed.\nvar source = new List<int> { 1, 2, 3 };\n\nvar evens = source.Where(value => value % 2 == 0);\n\nsource.Add(4);\n\nCheck.Eq(string.Join(\",\", evens), \"2\", \"only two was even when the query was written\");\n"
+    },
+    {
+      "name": "delegates1",
+      "dir": "19_delegates",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. Describe returns a string and the Action has nowhere to put it.\nAction<string> describe = Describe;\n\ndescribe(\"hello\");\n\nCheck.That(true, \"described\");\n\nstatic string Describe(string value) => value.ToUpperInvariant();\n"
+    },
+    {
+      "name": "delegates2",
+      "dir": "19_delegates",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. The block lambda returns no value, and the Func promises one.\nFunc<int, int> doubled = value =>\n{\n    value * 2;\n};\n\nCheck.Eq(doubled(21), 42, \"doubled twenty one\");\n"
+    },
+    {
+      "name": "delegates3",
+      "dir": "19_delegates",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. Every lambda reads the same variable when it runs.\nvar actions = new List<Func<int>>();\nvar counter = 0;\n\nfor (var index = 0; index < 3; index++)\n{\n    actions.Add(() => counter);\n    counter++;\n}\n\nCheck.Eq(string.Join(\",\", actions.Select(action => action())), \"0,1,2\", \"each lambda saw its own moment\");\n"
+    },
+    {
+      "name": "delegates4",
+      "dir": "19_delegates",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. The method takes a string, and the delegate passes an int.\nFunc<int, string> render = Describe;\n\nCheck.Eq(render(3), \"3\", \"three described\");\n\nstatic string Describe(string value) => value;\n"
+    },
+    {
+      "name": "threads1",
+      "dir": "20_threads",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. Both threads read before either writes.\nint counter = 0;\nusing var together = new Barrier(2);\n\nvar first = Task.Run(() => Bump());\nvar second = Task.Run(() => Bump());\nTask.WaitAll(first, second);\n\nCheck.Eq(counter, 2, \"both bumps landed\");\n\nvoid Bump()\n{\n    var current = counter;\n    together.SignalAndWait();\n    counter = current + 1;\n}\n"
+    },
+    {
+      "name": "threads2",
+      "dir": "20_threads",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and throws. The task failed, and the result is read anyway.\nvar task = Task.Run(() => int.Parse(\"bad\"));\n\nCheck.Eq(task.Result, 0, \"a bad number reads as zero\");\n"
+    },
+    {
+      "name": "threads3",
+      "dir": "20_threads",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and does nothing. The task returns the action instead of running it.\nvar log = new List<string>();\nvar task = Task.Run(() => Record(log));\ntask.Wait();\n\nCheck.Eq(log.Count, 1, \"the task recorded once\");\n\nstatic Action Record(List<string> log) => () => log.Add(\"ran\");\n"
+    },
+    {
+      "name": "analyzers1",
+      "dir": "22_analyzers",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. One of these fields is never read.\nvar meter = new Meter();\nmeter.Add(10);\nmeter.Add(20);\n\nCheck.Eq(meter.Total, 30, \"ten and twenty make thirty\");\n\nsealed class Meter\n{\n    private int _writes = 0;\n\n    public int Total { get; private set; }\n\n    public void Add(int value) => Total += value;\n}\n"
+    },
+    {
+      "name": "analyzers2",
+      "dir": "22_analyzers",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. The compiler cannot prove the lookup succeeded.\nvar lookup = new Dictionary<string, string> { [\"a\"] = \"alpha\" };\nstring found = lookup[\"missing\"];\n\nCheck.Eq(found.Length, 0, \"nothing found, nothing to measure\");\n"
+    },
+    {
+      "name": "analyzers3",
+      "dir": "22_analyzers",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. The catch turns a specific failure into a useless one.\nstring text = \"not a number\";\nint value = 0;\n\ntry\n{\n    value = int.Parse(text);\n}\ncatch (Exception)\n{\n    throw new InvalidOperationException(\"something went wrong\");\n}\n\nCheck.Eq(value, -1, \"a bad number reads as minus one\");\n"
+    },
+    {
+      "name": "conversions1",
+      "dir": "23_conversions",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. A double does not become an int without a cast.\ndouble measurement = 3.99;\nint whole = measurement;\n\nCheck.Eq(whole, 3, \"the cast drops the fraction\");\n"
+    },
+    {
+      "name": "conversions2",
+      "dir": "23_conversions",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and throws. The text is not a number.\nint value = int.Parse(\"abc\");\n\nCheck.Eq(value, 0, \"unparseable text reads as zero\");\n"
+    },
+    {
+      "name": "conversions3",
+      "dir": "23_conversions",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\nusing System.Globalization;\n\n// TODO: this compiles and fails. The default format is not what the assertion expects.\ndouble price = 1234.5;\nstring text = price.ToString();\n\nCheck.Eq(text, \"1234.50\", \"two decimal places, no thousands separator\");\n"
+    },
+    {
+      "name": "conversions4",
+      "dir": "23_conversions",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. The conversion is narrowing, so it needs a cast.\nlong big = 5_000_000_000;\nint small = big;\n\nCheck.That(small > 0, \"the value survived\");\n"
+    },
+    {
+      "name": "async1",
+      "dir": "24_async",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. A Task<string> is not a string.\nstring text = Fetch();\n\nCheck.Eq(text, \"loaded\", \"the fetch finished\");\n\nstatic async Task<string> Fetch()\n{\n    await Task.Yield();\n    return \"loaded\";\n}\n"
+    },
+    {
+      "name": "async2",
+      "dir": "24_async",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. Nothing waits for the write to finish.\nvar log = new List<string>();\nRecord(log);\n\nCheck.Eq(log.Count, 1, \"the write already happened\");\n\nstatic async Task Record(List<string> log)\n{\n    await Task.Yield();\n    log.Add(\"wrote\");\n}\n"
+    },
+    {
+      "name": "async3",
+      "dir": "24_async",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. The exception is inside a task nobody waited on.\nstring status = \"ok\";\n\ntry\n{\n    Fail();\n}\ncatch (InvalidOperationException)\n{\n    status = \"failed\";\n}\n\nCheck.Eq(status, \"failed\", \"the failure was observed\");\n\nstatic async Task Fail()\n{\n    await Task.Yield();\n    throw new InvalidOperationException(\"boom\");\n}\n"
+    },
+    {
+      "name": "async4",
+      "dir": "24_async",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. The tasks are started but never awaited, so nothing has finished.\nvar log = new List<string>();\n\nvar first = Record(log, \"a\");\nvar second = Record(log, \"b\");\n\nCheck.Eq(log.Count, 2, \"both writes finished\");\n\nstatic async Task Record(List<string> log, string value)\n{\n    await Task.Yield();\n    log.Add(value);\n}\n"
+    },
+    {
+      "name": "quiz1",
+      "dir": "quizzes",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this does not compile. One path through Describe returns nothing.\nCheck.Eq(Describe(5), \"small\", \"five is small\");\n\nstatic string Describe(int value)\n{\n    if (value < 10)\n    {\n        return \"small\";\n    }\n}\n"
+    },
+    {
+      "name": "quiz2",
+      "dir": "quizzes",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and passes, then fails the second assertion. Think about how many copies were made.\nstring build(int pieces)\n{\n    var result = \"\";\n    for (var index = 0; index < pieces; index++)\n    {\n        result += \"x\";\n    }\n\n    return result;\n}\n\nCheck.Eq(build(3).Length, 3, \"three pieces\");\nCheck.That(Limits.PieceLimit >= 100_000, \"the result holds for a large input\");\n\nstatic class Limits\n{\n    public const int PieceLimit = 10_000;\n}\n"
+    },
+    {
+      "name": "quiz3",
+      "dir": "quizzes",
+      "source": "#:project ../../harness/Csharpling.Harness.csproj\nusing Csharpling;\n\n// TODO: this compiles and fails. The parentheses do not group what the comment claims.\nint average = (1 + 2 + 3) / 2 + 1;\n\nCheck.Eq(average, 2, \"one, two, three average to two\");\n"
+    }
+  ]
+}

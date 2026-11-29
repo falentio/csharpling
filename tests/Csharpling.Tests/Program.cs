@@ -17,6 +17,9 @@ internal static class Program
 
     private static int Main()
     {
+        ResetRestoresTheBrokenForm("01_variables/variables1");
+        ResetAllRestoresEveryExercise();
+
         PathologicalContainment("exit_call.cs", "Environment.Exit");
         PathologicalContainment("stack_overflow.cs", "stack");
         PathologicalContainment("infinite_loop.cs", "did not finish");
@@ -31,6 +34,55 @@ internal static class Program
         Console.WriteLine($"{_failures} test(s) failed");
         return 1;
     }
+
+    /// <summary>
+    /// Reset puts the exercise back to the form it shipped in. Copying the solution over it instead
+    /// would hand the learner the answer and mark it done, which is the first thing a visitor meets.
+    /// </summary>
+    private static void ResetRestoresTheBrokenForm(string catalogName)
+    {
+        var before = _failures;
+        var exercise = Path.Combine(RepoRoot, "exercises", catalogName + ".cs");
+        var solution = Path.Combine(RepoRoot, "solutions", catalogName + ".cs");
+        var original = File.ReadAllText(exercise);
+        try
+        {
+            File.WriteAllText(exercise, File.ReadAllText(solution));
+            Assert(File.ReadAllText(exercise) != original, $"{catalogName}: the solution differs from the exercise");
+
+            var solved = Run("run", catalogName);
+            Assert(solved.ExitCode == 0, $"{catalogName}: the copied solution should pass before the reset");
+
+            var reset = Run("reset", catalogName);
+            Assert(reset.ExitCode == 0, $"{catalogName}: reset exited {reset.ExitCode}: {reset.Output.Trim()}");
+
+            var restored = File.ReadAllText(exercise);
+            Assert(restored == original, $"{catalogName}: reset did not restore the shipped form");
+            Assert(restored != File.ReadAllText(solution), $"{catalogName}: reset copied the solution over the exercise");
+
+            var afterReset = Run("run", catalogName);
+            Assert(afterReset.ExitCode == 1, $"{catalogName}: the restored exercise should fail its check again");
+            Passed($"reset restores the broken form ({catalogName})", before);
+        }
+        finally
+        {
+            File.WriteAllText(exercise, original);
+        }
+    }
+
+    private static void ResetAllRestoresEveryExercise()
+    {
+        var before = _failures;
+        var (exitCode, output) = Run("reset");
+        Assert(exitCode == 0, $"reset with no argument exited {exitCode}: {output.Trim()}");
+
+        var gate = Run("check-all");
+        Assert(gate.ExitCode == 0, $"check-all after resetting everything exited {gate.ExitCode}: {Tail(gate.Output)}");
+        Passed("reset all, then check-all, stays green", before);
+    }
+
+    private static string Tail(string text, int lines = 4) =>
+        string.Join(" | ", text.Split('\n', StringSplitOptions.RemoveEmptyEntries)[^lines..]);
 
     /// <summary>
     /// Containment: a pathological program becomes a RuntimeFailure and the tool itself exits normally
@@ -73,6 +125,15 @@ internal static class Program
         var stderr = process.StandardError.ReadToEnd();
         process.WaitForExit();
         return (process.ExitCode, stdout + stderr);
+    }
+
+    /// <summary>A pass line only when this test added no failure, so a report never reads green after red.</summary>
+    private static void Passed(string message, int failuresBefore)
+    {
+        if (_failures == failuresBefore)
+        {
+            Console.WriteLine($"pass  {message}");
+        }
     }
 
     private static void Assert(bool condition, string message)

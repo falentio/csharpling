@@ -87,8 +87,8 @@ internal sealed class InteractiveLoop(Repo repo)
 
                 case 'r':
                     Say(session.ResetCurrent()
-                        ? $"reset {session.PathOf(session.Current)}"
-                        : "no solution to restore this exercise from");
+                        ? $"reset {session.PathOf(session.Current)} back to its broken form"
+                        : "no pristine copy of this exercise to restore from");
                     CheckAndReport(session);
                     break;
 

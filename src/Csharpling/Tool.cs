@@ -100,31 +100,26 @@ internal static class Tool
     {
         var catalog = Catalog.Load(repo);
         var progress = Progress.Load(repo);
+        var restorer = new ExerciseRestorer(repo, Pristine.Load(repo), progress);
 
         if (arguments.Count == 0)
         {
-            var changed = 0;
-            foreach (var exercise in catalog.Exercises)
+            if (restorer.RestoreAll(catalog.Exercises) == RestoreOutcome.MissingPristine)
             {
-                changed += Restore(repo, exercise) ? 1 : 0;
-                progress.Reset(exercise);
+                throw new CheckerException("no pristine copies to restore from");
             }
 
-            progress.Save();
-            Console.WriteLine($"reset {changed} exercise file(s); progress cleared");
+            Console.WriteLine($"reset {catalog.Exercises.Count} exercise file(s); progress cleared");
             return 0;
         }
 
         var target = Resolve(catalog, progress, arguments);
-        if (!Restore(repo, target))
+        if (restorer.Restore(target) == RestoreOutcome.MissingPristine)
         {
-            throw new CheckerException(
-                $"No solution to restore {target.Name} from at {repo.ToRelative(repo.SolutionFile(target))}");
+            throw new CheckerException($"no pristine copy of {target.Name} in exercises/pristine.json");
         }
 
-        progress.Reset(target);
-        progress.Save();
-        Console.WriteLine($"reset {target.Directory}/{target.Name}");
+        Console.WriteLine($"reset {target.Directory}/{target.Name} back to its broken form");
         return 0;
     }
 
@@ -349,19 +344,6 @@ internal static class Tool
         var leftBytes = File.ReadAllBytes(left);
         var rightBytes = File.ReadAllBytes(right);
         return leftBytes.AsSpan().SequenceEqual(rightBytes);
-    }
-
-    private static bool Restore(Repo repo, Exercise exercise)
-    {
-        var solution = repo.SolutionFile(exercise);
-        if (!File.Exists(solution))
-        {
-            return false;
-        }
-
-        Directory.CreateDirectory(Path.GetDirectoryName(repo.ExerciseFile(exercise))!);
-        File.Copy(solution, repo.ExerciseFile(exercise), overwrite: true);
-        return true;
     }
 
     private static IEnumerable<Exercise> PathologicalExercises(Repo repo)

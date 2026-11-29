@@ -81,6 +81,15 @@ def main() -> int:
         write(ROOT / "exercises" / row["dir"] / f"{row['name']}.cs", render(row, "broken"))
         write(ROOT / "solutions" / row["dir"] / f"{row['name']}.cs", render(row, "fixed"))
 
+    pristine = {
+        "version": 1,
+        "exercises": [
+            {"name": row["name"], "dir": row["dir"], "source": render(row, "broken")}
+            for row in rows
+        ],
+    }
+    write(ROOT / "exercises" / "pristine.json", json.dumps(pristine, indent=2) + "\n")
+
     catalog = {
         "version": 1,
         "welcome": WELCOME,

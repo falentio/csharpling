@@ -22,11 +22,15 @@ Or run one exercise without the tool at all:
     csharpling list             every exercise with its done state
     csharpling hint [name]      print the hint from the catalog
     csharpling solution [name]  print the solution file's path and body
-    csharpling reset [name]     restore the exercise from solutions and mark it pending
+    csharpling reset [name]     put the exercise back to its broken form and clear its done flag
     csharpling check-all        the gate: every broken form must fail, every solution must pass
     csharpling doctor           the resolved layout: dotnet root, ref pack, roslyn, harness, worker
 
 In the loop: `n` next, `p` previous, `l` list, `h` hint, `s` solution, `r` reset, `q` quit.
+
+`reset` restores the exercise as it shipped, from `exercises/pristine.json`. It never copies the
+solution: the solution is what `csharpling solution` prints, and handing it over would mark the exercise
+done without the learner writing anything.
 
 ## How a check works
 
@@ -45,6 +49,14 @@ csharpling run NAME
 │   └── Executor.Execute           child process, image on stdin, 10s deadline
 └── Render             pass, CompileError with a repo-relative path, or RuntimeFailure
 ```
+
+## Containment
+
+Three fixtures under `exercises/90_pathological/` stay out of the catalog: a program that calls
+`Environment.Exit`, one that recurses until the stack overflows, and one that loops forever. Verify
+them, and that reset restores the broken form, with one command:
+
+    dotnet build csharpling.slnx && dotnet tests/Csharpling.Tests/bin/Debug/net10.0/csharpling-tests.dll
 
 ## The curriculum
 

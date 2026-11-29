@@ -89,19 +89,8 @@ internal sealed class Session
         return true;
     }
 
-    public bool ResetCurrent()
-    {
-        var solution = _repo.SolutionFile(Current);
-        if (!File.Exists(solution))
-        {
-            return false;
-        }
-
-        File.Copy(solution, _repo.ExerciseFile(Current), overwrite: true);
-        _progress.Reset(Current);
-        _progress.Save();
-        return true;
-    }
+    public bool ResetCurrent() =>
+        new ExerciseRestorer(_repo, Pristine.Load(_repo), _progress).Restore(Current) == RestoreOutcome.Restored;
 
     public string Hint() => Current.Hint.Trim();
 
