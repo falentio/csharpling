@@ -59,8 +59,6 @@ internal sealed class LearnerLoop : IDisposable
         _terminal.BeforeRestore = _surface.Wipe;
     }
 
-    public Terminal Terminal => _terminal;
-
     public int Run()
     {
         Watch();

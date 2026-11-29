@@ -34,15 +34,6 @@ internal sealed class Renderer(ITerminalOutput output, Palette palette)
 
     private string[] _drawn = [];
 
-    /// <summary>The rows of the last frame, for a caller that measures the diff itself.</summary>
-    public int Rows => _drawn.Length;
-
-    public Redraw Last { get; private set; }
-
-    public int Frames { get; private set; }
-
-    public int Height => _drawn.Length;
-
     /// <summary>Forgets the last frame, for the jump between the block and the map.</summary>
     public void Reset() => _drawn = [];
 
@@ -89,12 +80,10 @@ internal sealed class Renderer(ITerminalOutput output, Palette palette)
         {
             Seek(buffer, cursor, 0);
             output.Write(buffer.ToString());
-            Frames++;
         }
 
         _drawn = next;
-        Last = new Redraw(next.Length, changed, buffer.Length, Stopwatch.GetTimestamp() - started);
-        return Last;
+        return new Redraw(next.Length, changed, buffer.Length, Stopwatch.GetTimestamp() - started);
     }
 
     private static void Seek(StringBuilder buffer, int from, int to)

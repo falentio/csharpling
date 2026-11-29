@@ -12,10 +12,7 @@ internal sealed record Snapshot(
     Verdict Verdict,
     string Hint,
     string? NextPath,
-    string Note)
-{
-    public bool AtLastExercise => Total > 0 && Index + 1 >= Total;
-}
+    string Note);
 
 /// <summary>What one check can mean. A closed set, so every paint path is exhaustive.</summary>
 internal abstract record Verdict

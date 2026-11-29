@@ -35,8 +35,6 @@ internal sealed class Surface
         }
     }
 
-    public Redraw? Last => _renderer?.Last;
-
     /// <summary>Erases whatever this surface has drawn, for a restore that must not leave a frame behind.</summary>
     public void Wipe() => _renderer?.Clear();
 
