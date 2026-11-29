@@ -127,7 +127,6 @@ internal static class Tool
     public static int CheckAll(Repo repo, IReadOnlyList<string> arguments)
     {
         var catalog = Catalog.Load(repo);
-        var progress = Progress.Load(repo);
         var includePathological = arguments.Contains("--with-pathological", StringComparer.Ordinal);
         var checker = Checker.Create(repo);
 
@@ -169,7 +168,6 @@ internal static class Tool
 
             if (brokenOk && solutionOk)
             {
-                progress.MarkDone(exercise);
                 shapes.Add(DescribeShape(broken));
                 Console.WriteLine($"  ok    {exercise,-34} {DescribeShape(broken)}");
                 continue;
@@ -189,7 +187,6 @@ internal static class Tool
             Console.WriteLine($"  FAIL  orphan solution {orphan}");
         }
 
-        progress.Save();
         Console.WriteLine();
         var breakdown = shapes.ToString();
         if (failures.Count == 0)
