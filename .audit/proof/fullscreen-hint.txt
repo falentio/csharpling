@@ -1,0 +1,6 @@
+csharpling [----------------]  exercises/00_intro/intro1.cs                     pass 861 ms
+ hint
+ C# is case-sensitive. Compare the method name in the file with the ones Console actually
+ has.
+ press h to close the hint
+ n next  p prev  l map  h hint  s solution  r reset  : jump  q quit

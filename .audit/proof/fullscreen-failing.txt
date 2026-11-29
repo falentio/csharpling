@@ -1,0 +1,18 @@
+csharpling [----------------]  exercises/00_intro/intro1.cs            fail compile 1026 ms
+ CS0117  5:9  'Console' does not contain a definition for 'Writeline'
+   5 | Console.Writeline("Hello, C#!");
+     |         ^
+ nearby
+> [ ] exercises/00_intro/intro1.cs
+  [ ] exercises/00_intro/intro2.cs
+  [ ] exercises/01_variables/variables1.cs
+  [ ] exercises/01_variables/variables2.cs
+  [ ] exercises/01_variables/variables3.cs
+  [ ] exercises/01_variables/variables4.cs
+  [ ] exercises/02_functions/functions1.cs
+  [ ] exercises/02_functions/functions2.cs
+  [ ] exercises/02_functions/functions3.cs
+  [ ] exercises/02_functions/functions4.cs
+  [ ] exercises/03_if/if1.cs
+ fix the line, save, and this block re-checks.
+ n next  p prev  l map  h hint  s solution  r reset  : jump  q quit
