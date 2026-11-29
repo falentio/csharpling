@@ -2,3 +2,4 @@ bin/
 obj/
 .csharpling/
 *.user
+__pycache__/
