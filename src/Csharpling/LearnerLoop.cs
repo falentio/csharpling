@@ -71,6 +71,13 @@ internal sealed class LearnerLoop : IDisposable
             var intent = Next();
             if (intent is Intent.Ticked)
             {
+                // A resized terminal holds a frame laid out for the old viewport, and no signal tells us:
+                // the ioctl is the only source. Repainting from scratch is cheap and idempotent.
+                if (_surface.Resized())
+                {
+                    Paint();
+                }
+
                 continue;
             }
 
@@ -382,14 +389,19 @@ internal sealed class LearnerLoop : IDisposable
             next,
             _note);
 
+        var map = Map();
         var frame = new Frame(
             snapshot,
             _overlay,
             _source,
             _solution,
             [.. _session.Welcome.Split('\n')],
-            [.. _session.Final.Split('\n')]);
-        _surface.Draw(frame, Map());
+            [.. _session.Final.Split('\n')])
+        {
+            Rail = map,
+            RailCursor = _session.Index,
+        };
+        _surface.Draw(frame, map);
     }
 
     private IReadOnlyList<MapRow> Map() =>

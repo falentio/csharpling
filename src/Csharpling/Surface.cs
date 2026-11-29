@@ -1,20 +1,23 @@
 namespace Csharpling;
 
 /// <summary>
-/// Chooses how a frame reaches the learner: redrawn in place on a real terminal, or appended as plain
-/// lines when the output is redirected. One place decides, so the loop never asks what kind of terminal
-/// it is talking to.
+/// Chooses how a frame reaches the learner: a full screen on a real terminal, or plain lines when the
+/// output is redirected. One place decides, so the loop never asks what kind of terminal it is talking
+/// to.
 ///
-/// The map is the one thing that takes the alternate screen. It is 86 rows, it is not the home screen,
-/// and the learner asked for it, so borrowing the screen for it and giving it back is the trade that
-/// keeps their scrollback.
+/// A full screen for the whole session, not only for the map. The learner's scrollback is the trade,
+/// and the answer is the keybar's <c>l</c>: the map, the hint, the solution and the verdict all live in
+/// one screen, so nothing has to be scrolled back to. What the shell had is handed back on quit.
+///
+/// A resize is a repaint from scratch. Every row is addressed absolutely, so a shorter terminal only
+/// writes fewer rows; a relative walk would leave the old frame's tail below the new viewport.
 /// </summary>
 internal sealed class Surface
 {
     private readonly Terminal _terminal;
-    private readonly Renderer? _renderer;
+    private readonly ScreenWriter? _screenWriter;
     private readonly PlainSurface? _plain;
-    private Screen _screen = Screen.Block;
+    private (int Rows, int Columns) _size;
 
     /// <summary>
     /// A piped run has no viewport to protect, and the shipped loop appended whole hints and solution
@@ -22,12 +25,16 @@ internal sealed class Surface
     /// </summary>
     private const int PlainRows = 400;
 
+    private const int PlainColumns = 100;
+
     public Surface(Terminal terminal)
     {
         _terminal = terminal;
         if (terminal.Rich)
         {
-            _renderer = new Renderer(terminal, terminal.Color ? Palette.Ansi : Palette.None);
+            _screenWriter = new ScreenWriter(terminal, terminal.Color ? Palette.Ansi : Palette.None);
+            _terminal.EnterAlternate();
+            _size = terminal.Size;
         }
         else
         {
@@ -36,71 +43,49 @@ internal sealed class Surface
     }
 
     /// <summary>Erases whatever this surface has drawn, for a restore that must not leave a frame behind.</summary>
-    public void Wipe() => _renderer?.Clear();
+    public void Wipe() => _screenWriter?.Clear();
+
+    /// <summary>True when the viewport changed since the last draw, so the caller repaints.</summary>
+    public bool Resized()
+    {
+        if (_screenWriter is null)
+        {
+            return false;
+        }
+
+        var size = _terminal.Size;
+        if (size == _size)
+        {
+            return false;
+        }
+
+        _size = size;
+        return true;
+    }
 
     public void Draw(Frame frame, IReadOnlyList<MapRow> map)
     {
-        var next = frame.Overlay is Overlay.Map ? Screen.Map : Screen.Block;
-        if (next != _screen)
-        {
-            if (next == Screen.Map)
-            {
-                _terminal.EnterAlternate();
-            }
-            else
-            {
-                _terminal.LeaveAlternate();
-            }
-
-            // The two screens hold different rows, so the diff has nothing to compare against. Both
-            // alternate-screen buffers start at home, which is where row zero has to land.
-            _renderer?.Reset();
-            if (next == Screen.Map)
-            {
-                _terminal.Write("[H");
-            }
-
-            _screen = next;
-        }
-
         if (_plain is not null)
         {
             // The map is a list, so a piped run still gets the whole curriculum: the shipped loop's
             // l printed every row, and losing that would quietly remove a command.
             _plain.Draw(frame.Overlay is Overlay.Map mapOverlay
                 ? Block.MapRows(map, mapOverlay.Cursor.RowFor(frame.Snapshot.Index, map.Count), 0, 0)
-                : Block.Compose(frame, 0, PlainRows));
+                : Block.Compose(frame, PlainColumns, PlainRows));
             return;
         }
 
-        var (rows, columns) = _terminal.Size;
-        if (frame.Overlay is Overlay.Map overlay)
-        {
-            var header = new Line[]
-            {
-                Line.Join(
-                    new Span("csharpling map  ", Tone.Accent),
-                    new Span($"{frame.Snapshot.Done}/{frame.Snapshot.Total} done", Tone.Dim)),
-                Line.Join(new Span("j/k move  enter open  esc back", Tone.Dim)),
-                Line.Blank,
-            };
-
-            var cursor = overlay.Cursor.RowFor(frame.Snapshot.Index, map.Count);
-            var body = Block.MapRows(map, cursor, columns, Math.Max(1, rows - header.Length - 1));
-            var lines = new List<Line>(header.Length + body.Count);
-            lines.AddRange(header);
-            lines.AddRange(body);
-            _renderer?.Draw(lines);
-            return;
-        }
-
-        _renderer?.Draw(Block.Compose(frame, columns, rows - 1));
+        var (rows, columns) = _size;
+        var screen = frame.Overlay is Overlay.Map map_overlay
+            ? frame with { Overlay = map_overlay with { Rows = map } }
+            : frame;
+        _screenWriter?.Draw(Layout.Fit(screen, columns, rows));
     }
 
     /// <summary>Leaves the screen the way the learner found it: block erased, cursor on a fresh line.</summary>
     public void Close(Session session)
     {
-        if (_renderer is null)
+        if (_screenWriter is null)
         {
             Console.Out.WriteLine(
                 $"stopped at {session.PathOf(session.Current)}. {session.DoneCount}/{session.Exercises.Count} done.");
@@ -108,24 +93,9 @@ internal sealed class Surface
             return;
         }
 
-        // Quitting with the map open must hand the main screen back before it is erased, or the old
-        // block contents come back with the alternate buffer.
-        if (_screen == Screen.Map)
-        {
-            _terminal.LeaveAlternate();
-            _renderer.Reset();
-            _screen = Screen.Block;
-        }
-
         _terminal.Restore();
         Console.Out.WriteLine(
             $"stopped at {session.PathOf(session.Current)}. {session.DoneCount}/{session.Exercises.Count} done.");
         Console.Out.Flush();
-    }
-
-    private enum Screen
-    {
-        Block,
-        Map,
     }
 }
