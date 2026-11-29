@@ -27,8 +27,19 @@ internal static class Tool
         return 2;
     }
 
+    /// <summary>
+    /// A name from the catalog, a catalog file's repo-relative path, or any file path. The last form is
+    /// what drives the pathological fixtures, which stay out of the catalog on purpose.
+    /// </summary>
     public static int Run(Repo repo, IReadOnlyList<string> arguments)
     {
+        if (arguments.Count == 1 && TryResolvePath(repo, arguments[0]) is { } path)
+        {
+            var fileOnly = Checker.Create(repo).Check(path);
+            RenderPath(repo, path, fileOnly);
+            return fileOnly.Passed ? 0 : 1;
+        }
+
         var catalog = Catalog.Load(repo);
         var progress = Progress.Load(repo);
         var exercise = Resolve(catalog, progress, arguments);
@@ -216,6 +227,40 @@ internal static class Tool
         Console.WriteLine($"catalog       {(catalog is null ? "none" : $"{catalog.Exercises.Count} exercises")}");
         Console.WriteLine($"progress      {progress.Done.Count} done");
         return 0;
+    }
+
+    private static string? TryResolvePath(Repo repo, string argument)
+    {
+        if (!argument.EndsWith(".cs", StringComparison.OrdinalIgnoreCase))
+        {
+            return null;
+        }
+
+        var candidates = new[] { Path.Combine(repo.Root, argument), Path.GetFullPath(argument) };
+        return candidates.FirstOrDefault(File.Exists);
+    }
+
+    private static void RenderPath(Repo repo, string path, CheckResult result)
+    {
+        var relative = repo.ToRelative(path);
+        switch (result)
+        {
+            case CheckResult.Pass:
+                Console.WriteLine($"pass  {relative}");
+                break;
+            case CheckResult.CompileError error:
+                Console.WriteLine($"fail  {relative}  (compile error)");
+                foreach (var diagnostic in error.Diagnostics)
+                {
+                    Console.WriteLine($"{diagnostic.Path}({diagnostic.Line},{diagnostic.Column}): error {diagnostic.Id}: {diagnostic.Message}");
+                }
+
+                break;
+            case CheckResult.RuntimeFailure failure:
+                Console.WriteLine($"fail  {relative}  (runtime failure: {failure.Kind})");
+                Console.WriteLine(failure.Detail.TrimEnd());
+                break;
+        }
     }
 
     internal static void Render(Exercise exercise, CheckResult result)
