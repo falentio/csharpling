@@ -1,9 +1,10 @@
 #:project ../../harness/Csharpling.Harness.csproj
 using Csharpling;
 
-// TODO: this does not compile. Read the type on the left of the last line.
-decimal unitPrice = 2.5m;
-decimal quantity = 4;
-decimal total = unitPrice * quantity * 1.2;
+// TODO: this compiles and runs, but the average comes out wrong. The types decide the division.
+int total = 7;
+int count = 2;
 
-Check.Eq(total, 12m, "four units cost twelve");
+double average = total / count;
+
+Check.Eq(average, 3.5, "seven divided by two is three and a half");

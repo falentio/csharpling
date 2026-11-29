@@ -31,7 +31,7 @@
     {
       "name": "variables4",
       "dir": "01_variables",
-      "hint": "A double literal is written with a decimal point. The compiler will not read 1.2 as a decimal for you."
+      "hint": "Read the types of the two numbers being divided. An int divided by an int gives an int, and the remainder is dropped before the result is stored."
     }
   ]
 }

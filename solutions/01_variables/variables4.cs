@@ -1,8 +1,9 @@
 #:project ../../harness/Csharpling.Harness.csproj
 using Csharpling;
 
-decimal unitPrice = 2.5m;
-decimal quantity = 4;
-decimal total = unitPrice * quantity * 1.2m;
+int total = 7;
+int count = 2;
 
-Check.Eq(total, 12m, "four units cost twelve");
+double average = (double)total / count;
+
+Check.Eq(average, 3.5, "seven divided by two is three and a half");

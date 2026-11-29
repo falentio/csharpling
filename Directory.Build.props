@@ -1,8 +1,6 @@
 <Project>
 
-  <!-- Scoped by project name so a file-based app run straight from exercises/ (verification 9) does not
-       inherit repo analyzers, and so dotnet run never turns an exercise into an analyzer failure. -->
-  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'csharpling' Or '$(MSBuildProjectName)' == 'Csharpling.Harness'">
+  <PropertyGroup>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -12,7 +10,7 @@
     <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>
 
-  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'csharpling'">
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Csharpling'">
     <OutputType>Exe</OutputType>
     <AssemblyName>csharpling</AssemblyName>
     <RootNamespace>Csharpling</RootNamespace>
@@ -21,6 +19,12 @@
   <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Csharpling.Harness'">
     <AssemblyName>Csharpling.Harness</AssemblyName>
     <RootNamespace>Csharpling</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Csharpling.Tests'">
+    <OutputType>Exe</OutputType>
+    <AssemblyName>csharpling-tests</AssemblyName>
+    <RootNamespace>Csharpling.Tests</RootNamespace>
   </PropertyGroup>
 
 </Project>

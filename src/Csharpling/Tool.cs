@@ -126,6 +126,7 @@ internal static class Tool
         var checker = Checker.Create(repo);
 
         var failures = new List<string>();
+        var shapes = new ShapeTally();
         var exercises = catalog.Exercises
             .Concat(includePathological ? PathologicalExercises(repo) : [])
             .ToArray();
@@ -148,6 +149,13 @@ internal static class Tool
                 continue;
             }
 
+            if (FilesIdentical(exercisePath, solutionPath))
+            {
+                failures.Add($"{exercise}: {repo.ToRelative(exercisePath)} and {repo.ToRelative(solutionPath)} are identical, so there is nothing to fix");
+                Console.WriteLine($"IDENTICAL {exercise}");
+                continue;
+            }
+
             var broken = checker.Check(exercisePath);
             var solution = checker.Check(solutionPath);
             var brokenOk = broken is not CheckResult.Pass;
@@ -156,7 +164,8 @@ internal static class Tool
             if (brokenOk && solutionOk)
             {
                 progress.MarkDone(exercise);
-                Console.WriteLine($"  ok    {exercise}");
+                shapes.Add(DescribeShape(broken));
+                Console.WriteLine($"  ok    {exercise,-34} {DescribeShape(broken)}");
                 continue;
             }
 
@@ -170,9 +179,11 @@ internal static class Tool
 
         progress.Save();
         Console.WriteLine();
+        var breakdown = shapes.ToString();
         if (failures.Count == 0)
         {
-            Console.WriteLine($"check-all ok: {exercises.Length} exercises, {exercises.Length} solutions verified");
+            Console.WriteLine($"check-all ok: {exercises.Length} exercises, {exercises.Length} solutions verified ({breakdown})");
+            Console.WriteLine("every broken form fails and every solution passes");
             return 0;
         }
 
@@ -231,6 +242,14 @@ internal static class Tool
         }
     }
 
+    /// <summary>The shape a learner meets: a file that will not compile, or one that compiles and fails.</summary>
+    private static string DescribeShape(CheckResult broken) => broken switch
+    {
+        CheckResult.CompileError => "compile-error",
+        CheckResult.RuntimeFailure => "logic-error",
+        _ => "not-broken",
+    };
+
     internal static string Describe(CheckResult result) => result switch
     {
         CheckResult.Pass => "pass",
@@ -274,6 +293,17 @@ internal static class Tool
                 exercise.Name.Equals(normalized, StringComparison.OrdinalIgnoreCase)
                 || $"{exercise.Directory}/{exercise.Name}".Equals(normalized, StringComparison.OrdinalIgnoreCase));
         return match ?? throw new CatalogException($"No exercise named '{query}'. Run 'csharpling list' to see them.");
+    }
+
+    /// <summary>
+    /// A reset copies the solution over the exercise, so an identical pair means the exercise was never
+    /// broken — and that a reset already ran. Comparing bytes catches both before either reaches a learner.
+    /// </summary>
+    private static bool FilesIdentical(string left, string right)
+    {
+        var leftBytes = File.ReadAllBytes(left);
+        var rightBytes = File.ReadAllBytes(right);
+        return leftBytes.AsSpan().SequenceEqual(rightBytes);
     }
 
     private static bool Restore(Repo repo, Exercise exercise)

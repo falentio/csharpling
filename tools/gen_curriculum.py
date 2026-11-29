@@ -69,6 +69,14 @@ def main() -> int:
     if duplicates:
         sys.exit(f"duplicate exercise names: {sorted(duplicates)}")
 
+    identical = [
+        f"{row['dir']}/{row['name']}"
+        for row in rows
+        if render(row, "broken") == render(row, "fixed")
+    ]
+    if identical:
+        sys.exit(f"broken and fixed bodies are identical for: {', '.join(identical)}")
+
     for row in rows:
         write(ROOT / "exercises" / row["dir"] / f"{row['name']}.cs", render(row, "broken"))
         write(ROOT / "solutions" / row["dir"] / f"{row['name']}.cs", render(row, "fixed"))

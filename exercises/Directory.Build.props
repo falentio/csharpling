@@ -1,0 +1,12 @@
+<Project>
+
+  <!-- Stops MSBuild's upward search for Directory.Build.props before it reaches the repository root,
+       so a file-based app started with dotnet run gets the SDK defaults a learner in a fresh folder
+       would get, not this repository's analyzers and warnings-as-errors. -->
+
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>

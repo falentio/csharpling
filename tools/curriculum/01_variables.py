@@ -56,21 +56,23 @@ Check.Eq(total, 300, "five minutes is 300 seconds");
     ),
     dict(
         name="variables4",
-        hint="A double literal is written with a decimal point. The compiler will not read 1.2 as a decimal for you.",
+        hint="Read the types of the two numbers being divided. An int divided by an int gives an int, and the remainder is dropped before the result is stored.",
         broken='''
-// TODO: this does not compile. Read the type on the left of the last line.
-decimal unitPrice = 2.5m;
-decimal quantity = 4;
-decimal total = unitPrice * quantity * 1.2;
+// TODO: this compiles and runs, but the average comes out wrong. The types decide the division.
+int total = 7;
+int count = 2;
 
-Check.Eq(total, 12m, "four units cost twelve");
+double average = total / count;
+
+Check.Eq(average, 3.5, "seven divided by two is three and a half");
 ''',
         fixed='''
-decimal unitPrice = 2.5m;
-decimal quantity = 4;
-decimal total = unitPrice * quantity * 1.2m;
+int total = 7;
+int count = 2;
 
-Check.Eq(total, 12m, "four units cost twelve");
+double average = (double)total / count;
+
+Check.Eq(average, 3.5, "seven divided by two is three and a half");
 ''',
     ),
 ]
