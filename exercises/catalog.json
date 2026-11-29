@@ -327,6 +327,41 @@
       "name": "linq5",
       "dir": "18_linq",
       "hint": "A LINQ query is lazy. It runs when something enumerates it, so a sequence that changes underneath changes the answer."
+    },
+    {
+      "name": "delegates1",
+      "dir": "19_delegates",
+      "hint": "A delegate's declared type is checked against the method group it is given. The return types have to match, not just the parameters."
+    },
+    {
+      "name": "delegates2",
+      "dir": "19_delegates",
+      "hint": "A lambda's body decides its return type. A block lambda with a bare expression and no return hands nothing back."
+    },
+    {
+      "name": "delegates3",
+      "dir": "19_delegates",
+      "hint": "A lambda captures the variable, not the value it held when the lambda was written."
+    },
+    {
+      "name": "delegates4",
+      "dir": "19_delegates",
+      "hint": "A method group converts to a delegate only when the shapes match. Parameter types are part of the shape."
+    },
+    {
+      "name": "threads1",
+      "dir": "20_threads",
+      "hint": "Read, modify, write is three steps, and another thread can fit between them. The barrier below forces both threads into the gap, so the lost update happens every run."
+    },
+    {
+      "name": "threads2",
+      "dir": "20_threads",
+      "hint": "A task's exception is held until something observes it. Reading Result on a failed task throws."
+    },
+    {
+      "name": "threads3",
+      "dir": "20_threads",
+      "hint": "Task.Run takes the work itself. A lambda that builds the work without calling it queues a value, not the work."
     }
   ]
 }

@@ -1,0 +1,12 @@
+#:project ../../harness/Csharpling.Harness.csproj
+using Csharpling;
+
+int counter = 0;
+
+var first = Task.Run(() => Bump());
+var second = Task.Run(() => Bump());
+Task.WaitAll(first, second);
+
+Check.Eq(counter, 2, "both bumps landed");
+
+void Bump() => Interlocked.Increment(ref counter);
