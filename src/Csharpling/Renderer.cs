@@ -123,6 +123,79 @@ internal sealed class Renderer(ITerminalOutput output, Palette palette)
 }
 
 /// <summary>
+/// Writes a full screen. Every row is addressed absolutely, so a row's bytes depend on the row and not
+/// on where the cursor happened to be: resizing the terminal changes the row count and the diff still
+/// works, which a relative walk cannot claim.
+///
+/// The pins are why this is not just a bigger block. In a full screen the bottom three rows are the
+/// same three rows for the whole session, so they are written once and never again until they change.
+/// </summary>
+internal sealed class ScreenWriter(ITerminalOutput output, Palette palette)
+{
+    private const string Home = "[H";
+
+    private string[] _drawn = [];
+
+    public void Reset() => _drawn = [];
+
+    public Redraw Draw(Layout layout)
+    {
+        var started = Stopwatch.GetTimestamp();
+        var next = layout.Styled(palette);
+        var buffer = new StringBuilder(next.Count * 24);
+        var changed = 0;
+
+        for (var index = 0; index < next.Count; index++)
+        {
+            var row = next[index];
+            if (index < _drawn.Length && _drawn[index] == row)
+            {
+                continue;
+            }
+
+            buffer.Append($"[{index + 1};1H").Append(EraseRow).Append(row);
+            changed++;
+        }
+
+        for (var index = next.Count; index < _drawn.Length; index++)
+        {
+            buffer.Append($"[{index + 1};1H").Append(EraseRow);
+            changed++;
+        }
+
+        if (changed > 0)
+        {
+            buffer.Append(Home);
+            output.Write(buffer.ToString());
+        }
+
+        _drawn = [.. next];
+        return new Redraw(next.Count, changed, buffer.Length, Stopwatch.GetTimestamp() - started);
+    }
+
+    public void Clear()
+    {
+        if (_drawn.Length == 0)
+        {
+            return;
+        }
+
+        var buffer = new StringBuilder(_drawn.Length * 8);
+        for (var index = 0; index < _drawn.Length; index++)
+        {
+            buffer.Append($"[{index + 1};1H").Append(EraseRow);
+        }
+
+        buffer.Append(Home);
+        output.Write(buffer.ToString());
+        _drawn = [];
+    }
+
+    /// <summary>Erases the whole row, not just the cursor's line, so a shorter frame cannot leave a tail.</summary>
+    private const string EraseRow = "[2K";
+}
+
+/// <summary>
 /// The plain surface: one text frame per event, no cursor addressing, no escapes. This is the path a
 /// piped run and a dumb terminal take, and it has to stay byte-clean or every script around the tool
 /// breaks. Rows go out exactly once, with no clearing and no retraction, because there is nothing to
