@@ -67,6 +67,61 @@
       "name": "if3",
       "dir": "03_if",
       "hint": "Conditions are tested top to bottom and the first match wins. Put the narrower test first."
+    },
+    {
+      "name": "primitive_types1",
+      "dir": "04_primitive_types",
+      "hint": "A char literal uses single quotes. A string literal uses double quotes."
+    },
+    {
+      "name": "primitive_types2",
+      "dir": "04_primitive_types",
+      "hint": "An int holds whole numbers. A double has a fractional part, and a literal needs the dot to be read as one."
+    },
+    {
+      "name": "primitive_types3",
+      "dir": "04_primitive_types",
+      "hint": "Adding two ints gives an int, and an int has no room for a fraction. One operand has to be a double."
+    },
+    {
+      "name": "primitive_types4",
+      "dir": "04_primitive_types",
+      "hint": "bool is not a number in C# and bool cannot become an int. Use the values true and false."
+    },
+    {
+      "name": "arrays_lists1",
+      "dir": "05_arrays_lists",
+      "hint": "An array's length is fixed when it is created, and its indexes run from 0 to length - 1."
+    },
+    {
+      "name": "arrays_lists2",
+      "dir": "05_arrays_lists",
+      "hint": "A list grows with Add. It has no Add to an index, and no index to write past its length."
+    },
+    {
+      "name": "arrays_lists3",
+      "dir": "05_arrays_lists",
+      "hint": "Looping with <= an array's length reads one element past the end."
+    },
+    {
+      "name": "value_reference1",
+      "dir": "06_value_reference",
+      "hint": "An array is a reference. Assigning it to another name copies the reference, not the elements."
+    },
+    {
+      "name": "value_reference2",
+      "dir": "06_value_reference",
+      "hint": "A class instance is a reference. A method that changes one changes it for everyone holding it."
+    },
+    {
+      "name": "value_reference3",
+      "dir": "06_value_reference",
+      "hint": "A struct is copied when it is assigned. A record struct is a struct."
+    },
+    {
+      "name": "value_reference4",
+      "dir": "06_value_reference",
+      "hint": "Strings look like they change, but every method returns a new one. The old string keeps its value."
     }
   ]
 }

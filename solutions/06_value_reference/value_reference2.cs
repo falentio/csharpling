@@ -1,0 +1,17 @@
+#:project ../../harness/Csharpling.Harness.csproj
+using Csharpling;
+
+var counter = new Counter { Value = 5 };
+Reset(counter);
+
+Check.Eq(counter.Value, 0, "reset put the counter back to zero");
+
+void Reset(Counter target)
+{
+    target.Value = 0;
+}
+
+sealed class Counter
+{
+    public int Value { get; set; }
+}
