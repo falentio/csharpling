@@ -287,6 +287,46 @@
       "name": "disposable3",
       "dir": "16_disposable",
       "hint": "Work in a finally block runs on the way out of an exception, after a using block has already disposed. Read the order the log records."
+    },
+    {
+      "name": "testing1",
+      "dir": "17_testing",
+      "hint": "An assertion is a claim about a value. Check what the method actually returns before you write the claim."
+    },
+    {
+      "name": "testing2",
+      "dir": "17_testing",
+      "hint": "A test that only covers the happy path misses the boundary. Read the comparison in the method, not the comparison in the test."
+    },
+    {
+      "name": "testing3",
+      "dir": "17_testing",
+      "hint": "Read the comparison the assertion makes. Equality on two numbers is exact, so the rounded answer and the exact answer differ."
+    },
+    {
+      "name": "linq1",
+      "dir": "18_linq",
+      "hint": "Where keeps the elements whose predicate returns true. Read the predicate against the numbers, not the expected output."
+    },
+    {
+      "name": "linq2",
+      "dir": "18_linq",
+      "hint": "OrderBy takes the key to sort on. Sorting the text of a number sorts it alphabetically."
+    },
+    {
+      "name": "linq3",
+      "dir": "18_linq",
+      "hint": "First throws on an empty sequence. FirstOrDefault answers the default, and the default of an int is zero."
+    },
+    {
+      "name": "linq4",
+      "dir": "18_linq",
+      "hint": "Select keeps one element per input. When each input is itself a sequence, something has to flatten it."
+    },
+    {
+      "name": "linq5",
+      "dir": "18_linq",
+      "hint": "A LINQ query is lazy. It runs when something enumerates it, so a sequence that changes underneath changes the answer."
     }
   ]
 }
