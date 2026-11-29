@@ -114,9 +114,9 @@ internal static class Block
         _ => Line.Of("not checked", Tone.Dim),
     };
 
-    private static List<Line> Body(Frame frame, int width) => frame.Overlay switch
+    public static List<Line> Body(Frame frame, int width) => frame.Overlay switch
     {
-        Overlay.Hint => Pane("hint", Wrapped(frame.Snapshot.Hint, Math.Max(8, width - 2)), Tone.Dim, width),
+        Overlay.Hint => Pane("hint", Fold(frame.Snapshot.Hint, Math.Max(8, width - 2)), Tone.Dim, width),
         Overlay.Solution => Pane("solution", frame.Solution, Tone.Dim, width),
         Overlay.Jump jump => [Line.Of($" jump to: {jump.Buffer}" + ClosingBar, Tone.Accent)],
         Overlay.Welcome => Paragraph(frame.Welcome),
@@ -124,11 +124,59 @@ internal static class Block
         _ => DetailRows(frame, width),
     };
 
-    private const string ClosingBar = "\u258f";
+    /// <summary>
+    /// Folds a paragraph on spaces, so a hint reads as words and not as a 90-column slice of one. A word
+    /// longer than the pane is cut, because a row wider than the terminal wraps and breaks the anchor.
+    /// </summary>
+    private static List<string> Fold(string text, int width)
+    {
+        if (width <= 0)
+        {
+            return [text];
+        }
 
-    /// <summary>Text folded to the pane width, so a long hint scrolls inside the pane and never wraps a row.</summary>
-    private static IReadOnlyList<string> Wrapped(string text, int width) =>
-        [.. Line.Wrap(text, width, Tone.Dim).Select(line => line.PlainText)];
+        var lines = new List<string>();
+        var current = new System.Text.StringBuilder();
+        foreach (var word in text.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+        {
+            var piece = word;
+            while (piece.Length > width)
+            {
+                if (current.Length > 0)
+                {
+                    lines.Add(current.ToString());
+                    current.Clear();
+                }
+
+                lines.Add(piece[..width]);
+                piece = piece[width..];
+            }
+
+            if (current.Length == 0)
+            {
+                current.Append(piece);
+            }
+            else if (current.Length + 1 + piece.Length <= width)
+            {
+                current.Append(' ').Append(piece);
+            }
+            else
+            {
+                lines.Add(current.ToString());
+                current.Clear();
+                current.Append(piece);
+            }
+        }
+
+        if (current.Length > 0)
+        {
+            lines.Add(current.ToString());
+        }
+
+        return lines.Count == 0 ? [string.Empty] : lines;
+    }
+
+    private const string ClosingBar = "\u258f";
 
     private static List<Line> Paragraph(IReadOnlyList<string> text) =>
         [.. text.Select(line => Line.Of(line.Length == 0 ? string.Empty : $" {line}", Tone.Text))];

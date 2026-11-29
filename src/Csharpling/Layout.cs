@@ -37,11 +37,13 @@ internal readonly record struct Layout(
         var onMap = frame.Overlay is Overlay.Map;
         var detail = frame.Overlay is Overlay.Map map && map.Rows is { } mapRows
             ? Block.MapRows(mapRows, map.Cursor.RowFor(frame.Snapshot.Index, mapRows.Count), width, available)
-            : Block.DetailRows(frame, width);
+            : Block.Body(frame, width);
 
+        // A hint or a solution is the reading surface; the rail would compete with it for the middle.
+        var reading = frame.Overlay is Overlay.Hint or Overlay.Solution or Overlay.Jump;
         var body = new List<Line>(detail);
         var railRoom = available - detail.Count - 2;
-        if (!onMap && railRoom >= 6)
+        if (!onMap && !reading && railRoom >= 6)
         {
             body.Add(Line.Blank);
             body.AddRange(Rail(frame, width, railRoom - 1));
