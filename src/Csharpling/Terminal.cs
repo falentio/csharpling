@@ -29,6 +29,13 @@ internal sealed class Terminal : IDisposable
     private bool _restored;
     private bool _alternate;
 
+    /// <summary>
+    /// Runs before the escape sequences on every restore path. The block lives on the screen the shell
+    /// is about to get back, so it is erased here rather than in the caller's happy-path shutdown, which
+    /// a signal never reaches.
+    /// </summary>
+    public Action? BeforeRestore { get; set; }
+
     private Terminal(bool rich, bool color, bool unicode)
     {
         Rich = rich;
@@ -119,6 +126,14 @@ internal sealed class Terminal : IDisposable
         if (!Rich)
         {
             return;
+        }
+
+        try
+        {
+            BeforeRestore?.Invoke();
+        }
+        catch (IOException)
+        {
         }
 
         if (_haveTermios)

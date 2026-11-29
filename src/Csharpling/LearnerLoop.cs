@@ -56,6 +56,7 @@ internal sealed class LearnerLoop : IDisposable
         _terminal = Terminal.Open();
         _keys = new Keys();
         _surface = new Surface(_terminal);
+        _terminal.BeforeRestore = _surface.Wipe;
     }
 
     public Terminal Terminal => _terminal;

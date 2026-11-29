@@ -31,6 +31,9 @@ internal sealed class Surface
 
     public Redraw? Last => _renderer?.Last;
 
+    /// <summary>Erases whatever this surface has drawn, for a restore that must not leave a frame behind.</summary>
+    public void Wipe() => _renderer?.Clear();
+
     public void Draw(Frame frame, IReadOnlyList<MapRow> map)
     {
         var next = frame.Overlay is Overlay.Map ? Screen.Map : Screen.Block;
@@ -89,12 +92,24 @@ internal sealed class Surface
     /// <summary>Leaves the screen the way the learner found it: block erased, cursor on a fresh line.</summary>
     public void Close(Session session)
     {
-        if (_renderer is not null)
+        if (_renderer is null)
         {
-            _renderer.Clear();
-            _terminal.Restore();
+            Console.Out.WriteLine(
+                $"stopped at {session.PathOf(session.Current)}. {session.DoneCount}/{session.Exercises.Count} done.");
+            Console.Out.Flush();
+            return;
         }
 
+        // Quitting with the map open must hand the main screen back before it is erased, or the old
+        // block contents come back with the alternate buffer.
+        if (_screen == Screen.Map)
+        {
+            _terminal.LeaveAlternate();
+            _renderer.Reset();
+            _screen = Screen.Block;
+        }
+
+        _terminal.Restore();
         Console.Out.WriteLine(
             $"stopped at {session.PathOf(session.Current)}. {session.DoneCount}/{session.Exercises.Count} done.");
         Console.Out.Flush();
