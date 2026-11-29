@@ -19,6 +19,7 @@ internal static class Program
     {
         ResetRestoresTheBrokenForm("01_variables/variables1");
         ResetAllRestoresEveryExercise();
+        GateRefusesAnOrphanSolution();
 
         PathologicalContainment("exit_call.cs", "Environment.Exit");
         PathologicalContainment("stack_overflow.cs", "stack");
@@ -79,6 +80,39 @@ internal static class Program
         var gate = Run("check-all");
         Assert(gate.ExitCode == 0, $"check-all after resetting everything exited {gate.ExitCode}: {Tail(gate.Output)}");
         Passed("reset all, then check-all, stays green", before);
+    }
+
+    /// <summary>
+    /// A solution file the catalog does not name is a row that was renamed without its fix: nothing
+    /// checks it and nothing can reach it. The gate has to say so, or it silently accumulates.
+    /// </summary>
+    private static void GateRefusesAnOrphanSolution()
+    {
+        var before = _failures;
+        var orphan = Path.Combine(RepoRoot, "solutions", "99_orphan", "ghost.cs");
+        var existing = Path.Combine(RepoRoot, "solutions", "00_intro", "intro1.cs");
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(orphan)!);
+            File.Copy(existing, orphan, overwrite: true);
+
+            var (exitCode, output) = Run("check-all");
+            Assert(exitCode != 0, "check-all should fail while an orphan solution exists");
+            Assert(output.Contains("orphan", StringComparison.OrdinalIgnoreCase),
+                $"check-all should name the orphan, got: {Tail(output)}");
+        }
+        finally
+        {
+            var directory = Path.GetDirectoryName(orphan)!;
+            if (Directory.Exists(directory))
+            {
+                Directory.Delete(directory, recursive: true);
+            }
+        }
+
+        var (green, greenOutput) = Run("check-all");
+        Assert(green == 0, $"check-all should be green once the orphan is gone, got: {Tail(greenOutput)}");
+        Passed("check-all refuses an orphan solution, and is green without it", before);
     }
 
     private static string Tail(string text, int lines = 4) =>

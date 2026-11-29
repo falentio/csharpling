@@ -15,6 +15,9 @@ Or run one exercise without the tool at all:
 
     dotnet run exercises/00_intro/intro1.cs
 
+On the shipped file that prints a compiler error, which is the exercise. Fix the file and it prints
+`Hello, C#!`. This path needs no tool, no catalog, and no build of `csharpling`.
+
 ## Commands
 
     csharpling                  interactive loop over the remaining exercises
@@ -35,7 +38,13 @@ done without the learner writing anything.
 ## How a check works
 
 Warm in-process Roslyn compiles the exercise against the ref pack that matches the running runtime and
-the harness dll that sits beside the tool. A compiled exercise then runs in a re-executed child
+the harness dll that sits beside the tool. With the process already up, one check costs about
+**13 ms p50** (compile) and about **178 ms p50** in the loop, where the compiled exercise runs in a
+fresh child. A cold `csharpling run` from a shell is about **0.7 s**, most of it loading Roslyn.
+Measure any of these yourself:
+
+    ./src/Csharpling/bin/Debug/net10.0/csharpling __bench intro1 60
+ A compiled exercise then runs in a re-executed child
 process over a length-prefixed pipe, so `Environment.Exit`, a stack overflow, and an infinite loop each
 become a reported runtime failure instead of taking the tool down.
 
@@ -71,5 +80,6 @@ The curriculum is generated. Edit a row in `tools/curriculum/<topic>.py`, then:
     ./src/Csharpling/bin/Debug/net10.0/csharpling check-all
 
 The generator refuses a row whose broken and fixed bodies are the same, and `check-all` refuses an
-exercise file identical to its solution. Both guards exist because an exercise with nothing to fix
-teaches nothing.
+exercise file identical to its solution, or a solution file no catalog row owns. All three guards
+exist because an exercise with nothing to fix teaches nothing, and a stray solution is a row that
+was renamed without its fix.

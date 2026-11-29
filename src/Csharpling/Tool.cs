@@ -183,6 +183,12 @@ internal static class Tool
             Console.WriteLine($"          solution: {Describe(solution)}");
         }
 
+        foreach (var orphan in OrphanSolutions(repo, catalog))
+        {
+            failures.Add($"{orphan}: a solution no catalog row owns");
+            Console.WriteLine($"  FAIL  orphan solution {orphan}");
+        }
+
         progress.Save();
         Console.WriteLine();
         var breakdown = shapes.ToString();
@@ -349,6 +355,57 @@ internal static class Tool
         var leftBytes = File.ReadAllBytes(left);
         var rightBytes = File.ReadAllBytes(right);
         return leftBytes.AsSpan().SequenceEqual(rightBytes);
+    }
+
+    /// <summary>
+    /// A solution the catalog does not name belongs to an exercise that was renamed or dropped, so
+    /// nothing checks it and nothing can reach it. The generator never prunes, so the gate must.
+    /// </summary>
+    private static IEnumerable<string> OrphanSolutions(Repo repo, Catalog catalog)
+    {
+        if (!Directory.Exists(repo.Solutions))
+        {
+            yield break;
+        }
+
+        var owned = catalog.Exercises
+            .Select(exercise => repo.ToRelative(repo.SolutionFile(exercise)))
+            .ToHashSet(StringComparer.Ordinal);
+
+        var present = Directory.EnumerateFiles(repo.Solutions, "*.cs", SearchOption.AllDirectories)
+            .Select(repo.ToRelative);
+
+        foreach (var solution in present.Where(path => !owned.Contains(path)).OrderBy(path => path, StringComparer.Ordinal))
+        {
+            yield return solution;
+        }
+    }
+
+    /// <summary>
+    /// Measures the check the tool ships: the compiler and executor, warm, on one exercise. A hidden
+    /// verb so the number in the README is a command anyone can rerun rather than a claim from a log.
+    /// </summary>
+    public static int Bench(Repo repo, IReadOnlyList<string> arguments)
+    {
+        var catalog = Catalog.Load(repo);
+        var checker = Checker.Create(repo);
+        var exercise = arguments.Count > 0 ? Resolve(catalog, Progress.Load(repo), arguments) : catalog.Exercises[0];
+        var path = repo.ExerciseFile(exercise);
+        var rounds = arguments.Count > 1 && int.TryParse(arguments[1], out var parsed) ? parsed : 60;
+
+        _ = checker.Check(path);
+        var times = new List<double>();
+        for (var round = 0; round < rounds; round++)
+        {
+            var started = System.Diagnostics.Stopwatch.StartNew();
+            _ = checker.Check(path);
+            times.Add(started.Elapsed.TotalMilliseconds);
+        }
+
+        times.Sort();
+        Console.WriteLine($"bench {exercise.Directory}/{exercise.Name}, {rounds} checks, warm process");
+        Console.WriteLine($"  p50 {times[times.Count / 2]:0.0} ms   p90 {times[(int)(times.Count * 0.9)]:0.0} ms   min {times[0]:0.0} ms   max {times[^1]:0.0} ms");
+        return 0;
     }
 
     private static IEnumerable<Exercise> PathologicalExercises(Repo repo)
