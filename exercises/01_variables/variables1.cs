@@ -1,9 +1,9 @@
 #:project ../../harness/Csharpling.Harness.csproj
 using Csharpling;
 
-// TODO: the check wants 10. Work out what the code below actually does.
-int x = 5;
-x = x + 1;
-x = x + 1;
+// TODO: this does not compile. The declaration has no value to take a type from.
+var answer;
 
-Check.Eq(x, 10, "x should be 10");
+answer = 42;
+
+Check.Eq(answer, 42, "answer should be 42");

@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "welcome": "Welcome to csharpling.\n\nEach exercise is a small C# program broken in one of two ways: it does not compile, or it compiles and\na check inside it fails. Open the file, read the TODO, fix it, save.\n\nThe check runs again on every save. When it passes, press n for the next exercise. Press h for a hint,\nl to see where you are, r to reset the current exercise, and q to quit.",
+  "final": "That is the whole curriculum. You have written generics, LINQ, async, threads, and a disposable\nresource the compiler holds you to.\n\nKeep going with something real: a console tool, a small API, a game loop. The language will not run out\nof things to teach you.",
+  "exercises": [
+    {
+      "name": "intro1",
+      "dir": "00_intro",
+      "hint": "C# is case-sensitive. Compare the method name in the file with the ones Console actually has."
+    },
+    {
+      "name": "intro2",
+      "dir": "00_intro",
+      "hint": "An interpolated string needs its braces to match, and the name inside the braces has to exist."
+    },
+    {
+      "name": "variables1",
+      "dir": "01_variables",
+      "hint": "A local declared with var has to take its type from a value on the same line."
+    },
+    {
+      "name": "variables2",
+      "dir": "01_variables",
+      "hint": "A name has to be declared before the line that uses it."
+    },
+    {
+      "name": "variables3",
+      "dir": "01_variables",
+      "hint": "A const is fixed when the program is compiled. A value that only exists while the program runs cannot be one."
+    },
+    {
+      "name": "variables4",
+      "dir": "01_variables",
+      "hint": "A double literal is written with a decimal point. The compiler will not read 1.2 as a decimal for you."
+    }
+  ]
+}

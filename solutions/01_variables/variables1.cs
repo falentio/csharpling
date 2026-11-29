@@ -1,9 +1,6 @@
 #:project ../../harness/Csharpling.Harness.csproj
 using Csharpling;
 
-int x = 5;
-x = x + 1;
-x = x + 1;
-x = x + 3;
+int answer = 42;
 
-Check.Eq(x, 10, "x should be 10");
+Check.Eq(answer, 42, "answer should be 42");
