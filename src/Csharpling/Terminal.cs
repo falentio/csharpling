@@ -17,7 +17,7 @@ namespace Csharpling;
 /// the driver. Cancelling the signal, restoring from managed code, then exiting is the sequence that
 /// actually lands.
 /// </summary>
-internal sealed class Terminal : IDisposable
+internal sealed class Terminal : IDisposable, ITerminalOutput
 {
     private const string EnterAlt = "\u001b[?1049h\u001b[?25l\u001b[?7l\u001b[0m";
     private const string LeaveAlt = "\u001b[0m\u001b[?7h\u001b[?25h\u001b[?1049l";
@@ -159,6 +159,8 @@ internal sealed class Terminal : IDisposable
     }
 
     /// <summary>One syscall per frame, whatever the row count. A frame that changed nothing never gets here.</summary>
+    void ITerminalOutput.Write(string text) => Write(text);
+
     public void Write(string text)
     {
         if (text.Length == 0)

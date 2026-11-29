@@ -30,6 +30,21 @@ internal sealed class Keys
 
     public bool Available() => _redirected ? Console.In.Peek() >= 0 : Console.KeyAvailable;
 
+    /// <summary>
+    /// A whole line, for the one prompt that takes text. A pipe answers it with the line the script
+    /// wrote, which is the contract the shipped loop had; reading it key by key from a pipe would eat
+    /// the rest of the script one character at a time.
+    /// </summary>
+    public string? ReadLine()
+    {
+        if (!_redirected)
+        {
+            return null;
+        }
+
+        return Console.ReadLine();
+    }
+
     /// <summary>The next press, or null at end of input.</summary>
     public Press? Read()
     {

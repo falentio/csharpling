@@ -206,8 +206,15 @@ internal sealed class LearnerLoop : IDisposable
                 break;
 
             case ':':
+                // A pipe answers the prompt with a line. A terminal types into the overlay one key at
+                // a time, because the loop is redrawn in place and there is no line editor to borrow.
                 _overlay = new Overlay.Jump(string.Empty);
                 _note = string.Empty;
+                if (_keys.ReadLine() is { } target)
+                {
+                    Select(target);
+                }
+
                 break;
 
             default:

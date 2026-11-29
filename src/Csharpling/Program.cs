@@ -31,6 +31,8 @@ internal static class Program
                 "check-all" => Tool.CheckAll(repo, rest),
                 "doctor" => Tool.Doctor(repo),
                 "__bench" => Tool.Bench(repo, rest),
+                "__bench-tui" => TuiBench.Run(rest),
+                "__tui-frames" => TuiReplay.Run(rest),
                 "--help" or "-h" or "help" => Tool.Help(),
                 _ when command.StartsWith("__", StringComparison.Ordinal) => Tool.Unknown(command),
                 _ => Tool.Run(repo, args),

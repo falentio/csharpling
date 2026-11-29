@@ -3,6 +3,15 @@ using System.Text;
 
 namespace Csharpling;
 
+/// <summary>
+/// The one thing a renderer does to the world. A terminal, a sink that counts bytes, and a capturing
+/// double all satisfy it, which is what lets the diff be measured and asserted without a pty.
+/// </summary>
+internal interface ITerminalOutput
+{
+    void Write(string text);
+}
+
 /// <summary>What one paint cost. The bytes are the honest measure: nothing written, nothing paid.</summary>
 internal readonly record struct Redraw(int Rows, int ChangedRows, int Bytes, long Ticks)
 {
@@ -18,7 +27,7 @@ internal readonly record struct Redraw(int Rows, int ChangedRows, int Bytes, lon
 /// rewrites LF to CRLF, which double-spaces a frame, and autowrap turns a full-width last column into a
 /// scroll that moves the anchor. Both are measured, not theoretical.
 /// </summary>
-internal sealed class Renderer(Terminal terminal, Palette palette)
+internal sealed class Renderer(ITerminalOutput output, Palette palette)
 {
     private static readonly string EraseLine = "\u001b[2K";
     private static readonly string ColumnZero = "\r";
@@ -79,7 +88,7 @@ internal sealed class Renderer(Terminal terminal, Palette palette)
         if (changed > 0)
         {
             Seek(buffer, cursor, 0);
-            terminal.Write(buffer.ToString());
+            output.Write(buffer.ToString());
             Frames++;
         }
 
@@ -119,7 +128,7 @@ internal sealed class Renderer(Terminal terminal, Palette palette)
         }
 
         Seek(buffer, cursor, 0);
-        terminal.Write(buffer.ToString());
+        output.Write(buffer.ToString());
         _drawn = [];
     }
 }

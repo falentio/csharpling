@@ -54,9 +54,10 @@ internal static class Block
     /// <summary>The map: every exercise, done or not, with the current one marked. Not part of the block.</summary>
     public static IReadOnlyList<Line> MapRows(IReadOnlyList<MapRow> rows, int cursor, int width, int height)
     {
-        var top = Math.Clamp(cursor - (height / 2), 0, Math.Max(0, rows.Count - height));
-        var lines = new List<Line>(Math.Min(rows.Count, height));
-        for (var index = top; index < Math.Min(rows.Count, top + height); index++)
+        var window = height <= 0 ? rows.Count : height;
+        var top = Math.Clamp(cursor - (window / 2), 0, Math.Max(0, rows.Count - window));
+        var lines = new List<Line>(Math.Min(rows.Count, window));
+        for (var index = top; index < Math.Min(rows.Count, top + window); index++)
         {
             var row = rows[index];
             var marker = index == cursor ? ">" : " ";
@@ -138,7 +139,7 @@ internal static class Block
                 break;
 
             default:
-                lines.AddRange(Line.Wrap($" {frame.Snapshot.Hint}", Math.Max(8, width), Tone.Dim));
+                lines.AddRange(Line.Wrap($" {frame.Snapshot.Hint}", width <= 0 ? 0 : Math.Max(8, width), Tone.Dim));
                 break;
         }
 
@@ -203,7 +204,7 @@ internal static class Block
         var lines = new List<Line> { Line.Of($" {title}", Tone.Dim) };
         foreach (var paragraph in paragraphs)
         {
-            foreach (var line in Line.Wrap(paragraph, Math.Max(8, width - 2), tone))
+            foreach (var line in Line.Wrap(paragraph, width <= 0 ? 0 : Math.Max(8, width - 2), tone))
             {
                 lines.Add(new Line([new Span(" ", Tone.Text), .. line.Spans]));
             }

@@ -25,6 +25,8 @@ internal static class Program
         PathologicalContainment("stack_overflow.cs", "stack");
         PathologicalContainment("infinite_loop.cs", "did not finish");
 
+        TuiTests.Run(RepoRoot, ToolPath, Check);
+
         Console.WriteLine();
         if (_failures == 0)
         {
@@ -168,6 +170,18 @@ internal static class Program
         {
             Console.WriteLine($"pass  {message}");
         }
+    }
+
+    private static void Check(string name, bool condition, string evidence)
+    {
+        if (condition)
+        {
+            Console.WriteLine($"pass  {name} [{evidence}]");
+            return;
+        }
+
+        _failures++;
+        Console.WriteLine($"FAIL  {name} [{evidence}]");
     }
 
     private static void Assert(bool condition, string message)

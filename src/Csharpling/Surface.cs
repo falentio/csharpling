@@ -16,6 +16,12 @@ internal sealed class Surface
     private readonly PlainSurface? _plain;
     private Screen _screen = Screen.Block;
 
+    /// <summary>
+    /// A piped run has no viewport to protect, and the shipped loop appended whole hints and solution
+    /// files, so the ceiling is high enough that what a script reads is what the file says.
+    /// </summary>
+    private const int PlainRows = 400;
+
     public Surface(Terminal terminal)
     {
         _terminal = terminal;
@@ -61,7 +67,11 @@ internal sealed class Surface
 
         if (_plain is not null)
         {
-            _plain.Draw(Block.Compose(frame, 0, Block.Wanted));
+            // The map is a list, so a piped run still gets the whole curriculum: the shipped loop's
+            // l printed every row, and losing that would quietly remove a command.
+            _plain.Draw(frame.Overlay is Overlay.Map mapOverlay
+                ? Block.MapRows(map, mapOverlay.Cursor.RowFor(frame.Snapshot.Index, map.Count), 0, 0)
+                : Block.Compose(frame, 0, PlainRows));
             return;
         }
 
