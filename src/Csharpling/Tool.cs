@@ -226,13 +226,18 @@ internal static class Tool
 
     private static string? TryResolvePath(Repo repo, string argument)
     {
-        if (!argument.EndsWith(".cs", StringComparison.OrdinalIgnoreCase))
+        var relative = Path.Combine(repo.Root, argument);
+        var absolute = Path.GetFullPath(argument);
+
+        foreach (var candidate in new[] { relative, relative + ".cs", absolute, absolute + ".cs" })
         {
-            return null;
+            if (candidate.EndsWith(".cs", StringComparison.OrdinalIgnoreCase) && File.Exists(candidate))
+            {
+                return candidate;
+            }
         }
 
-        var candidates = new[] { Path.Combine(repo.Root, argument), Path.GetFullPath(argument) };
-        return candidates.FirstOrDefault(File.Exists);
+        return null;
     }
 
     private static void RenderPath(Repo repo, string path, CheckResult result)
