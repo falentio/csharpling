@@ -1,0 +1,5 @@
+csharpling [----------------]  exercises/00_intro/intro2.cs                 fail compile 775 ms
+ hint
+ An interpolated string needs its braces to match, and the name inside the braces has to exist.
+ press h to close the hint
+ n next  p prev  l map  h hint  s solution  r reset  : jump  q quit

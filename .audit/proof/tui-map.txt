@@ -1,0 +1,18 @@
+csharpling map  1/86 done
+j/k move  enter open  esc back
+  [x] exercises/00_intro/intro1.cs
+> [ ] exercises/00_intro/intro2.cs  (here)
+  [ ] exercises/01_variables/variables1.cs
+  [ ] exercises/01_variables/variables2.cs
+  [ ] exercises/01_variables/variables3.cs
+  [ ] exercises/01_variables/variables4.cs
+  [ ] exercises/02_functions/functions1.cs
+  [ ] exercises/02_functions/functions2.cs
+  [ ] exercises/02_functions/functions3.cs
+  [ ] exercises/02_functions/functions4.cs
+  [ ] exercises/03_if/if1.cs
+  [ ] exercises/03_if/if2.cs
+  [ ] exercises/03_if/if3.cs
+  [ ] exercises/04_primitive_types/primitive_types1.cs
+  [ ] exercises/04_primitive_types/primitive_types2.cs
+  [ ] exercises/04_primitive_types/primitive_types3.cs

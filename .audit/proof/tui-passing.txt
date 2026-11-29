@@ -1,0 +1,4 @@
+csharpling [----------------]  exercises/00_intro/intro1.cs                         pass 412 ms
+ nothing to fix here.
+ press n for exercises/00_intro/intro2.cs
+ n next  p prev  l map  h hint  s solution  r reset  : jump  q quit

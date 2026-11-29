@@ -1,0 +1,6 @@
+csharpling [----------------]  exercises/00_intro/intro2.cs                 fail compile 775 ms
+ CS0103  7:29  The name 'nmae' does not exist in the current context
+   7 | Console.WriteLine($"Hello, {nmae}!");
+     |                             ^
+ fix the line, save, and this block re-checks.
+ n next  p prev  l map  h hint  s solution  r reset  : jump  q quit
