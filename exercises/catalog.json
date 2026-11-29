@@ -122,6 +122,56 @@
       "name": "value_reference4",
       "dir": "06_value_reference",
       "hint": "Strings look like they change, but every method returns a new one. The old string keeps its value."
+    },
+    {
+      "name": "structs1",
+      "dir": "07_structs",
+      "hint": "A required property has to be given a value before the object exists. An object initializer is one way."
+    },
+    {
+      "name": "structs2",
+      "dir": "07_structs",
+      "hint": "An init-only property can be set while the object is being built, and not after."
+    },
+    {
+      "name": "structs3",
+      "dir": "07_structs",
+      "hint": "Two class instances with the same values are still two different objects. Equal values do not mean equal references."
+    },
+    {
+      "name": "enums1",
+      "dir": "08_enums",
+      "hint": "An enum member is reached through the enum's name, not through a bare identifier."
+    },
+    {
+      "name": "enums2",
+      "dir": "08_enums",
+      "hint": "An enum is not an int. Comparing the two needs a cast, and the cast is the bug worth seeing."
+    },
+    {
+      "name": "enums3",
+      "dir": "08_enums",
+      "hint": "A switch over an enum needs a case for every member, or a default. A missing case is a warning, and warnings are errors here."
+    },
+    {
+      "name": "strings1",
+      "dir": "09_strings",
+      "hint": "A string is immutable and its comparison is ordinal by default. Case matters unless you say otherwise."
+    },
+    {
+      "name": "strings2",
+      "dir": "09_strings",
+      "hint": "String.Format has an overload that takes an object array. Interpolation is the shorter path."
+    },
+    {
+      "name": "strings3",
+      "dir": "09_strings",
+      "hint": "Join puts the pieces back together with a separator. Check which overload you are calling."
+    },
+    {
+      "name": "strings4",
+      "dir": "09_strings",
+      "hint": "Substring's second argument is a count, not an end index."
     }
   ]
 }
