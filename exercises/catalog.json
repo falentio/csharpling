@@ -217,6 +217,41 @@
       "name": "nulls4",
       "dir": "12_nulls",
       "hint": "Value on a nullable with no value throws. Anything that reads the value has to decide what absence means first."
+    },
+    {
+      "name": "exceptions1",
+      "dir": "13_exceptions",
+      "hint": "A catch clause names the type it handles. Catch the one that will actually be thrown."
+    },
+    {
+      "name": "exceptions2",
+      "dir": "13_exceptions",
+      "hint": "When a statement throws, everything after it in the try block is skipped. Whatever has to happen on the way out belongs in the catch."
+    },
+    {
+      "name": "exceptions3",
+      "dir": "13_exceptions",
+      "hint": "Catch the base type to catch a subclass, not the other way round. What you throw is what has to be caught."
+    },
+    {
+      "name": "exceptions4",
+      "dir": "13_exceptions",
+      "hint": "A catch block runs only when something in the try threw. Count the blocks that actually run."
+    },
+    {
+      "name": "generics1",
+      "dir": "14_generics",
+      "hint": "A generic parameter stands for a type, and only what the method's own signature promises is available on it."
+    },
+    {
+      "name": "generics2",
+      "dir": "14_generics",
+      "hint": "One method with one type parameter answers for every type. Two unrelated type parameters cannot become one."
+    },
+    {
+      "name": "generics3",
+      "dir": "14_generics",
+      "hint": "Addition is not available on an unconstrained type parameter. A constraint has to promise it."
     }
   ]
 }
