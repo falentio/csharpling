@@ -32,6 +32,41 @@
       "name": "variables4",
       "dir": "01_variables",
       "hint": "Read the types of the two numbers being divided. An int divided by an int gives an int, and the remainder is dropped before the result is stored."
+    },
+    {
+      "name": "functions1",
+      "dir": "02_functions",
+      "hint": "A method whose return type is not void has to return a value on every path."
+    },
+    {
+      "name": "functions2",
+      "dir": "02_functions",
+      "hint": "Look at the type the method declares for its parameter, and the type being passed in."
+    },
+    {
+      "name": "functions3",
+      "dir": "02_functions",
+      "hint": "A recursive method needs a case that stops. Trace what happens with the smallest input."
+    },
+    {
+      "name": "functions4",
+      "dir": "02_functions",
+      "hint": "An int is a value. Handing it to a method copies it, so the method's work only reaches the caller through what it returns."
+    },
+    {
+      "name": "if1",
+      "dir": "03_if",
+      "hint": "A condition has to be a bool. One equals sign assigns; two compare."
+    },
+    {
+      "name": "if2",
+      "dir": "03_if",
+      "hint": "Read the two halves of the condition and ask whether any number can satisfy both at once."
+    },
+    {
+      "name": "if3",
+      "dir": "03_if",
+      "hint": "Conditions are tested top to bottom and the first match wins. Put the narrower test first."
     }
   ]
 }
