@@ -2,6 +2,6 @@
 using Csharpling;
 
 // TODO: this file does not compile. Read the compiler's message and fix the call.
-Console.Writeline("Hello, C#!");
+Console.WriteLine("Hello, C#!");
 
 Check.That(true, "intro1 reached its check");
