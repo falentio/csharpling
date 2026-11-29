@@ -35,7 +35,7 @@ of things to teach you."""
 
 
 def load_rows():
-    modules = sorted(CURRICULUM.glob("[0-9]*.py"))
+    modules = sorted(CURRICULUM.glob("*.py"))
     if not modules:
         sys.exit("no curriculum modules found")
     rows = []

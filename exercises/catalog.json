@@ -397,6 +397,41 @@
       "name": "conversions4",
       "dir": "23_conversions",
       "hint": "An implicit conversion happens automatically only when it cannot lose information. int to long is safe; long to int is not."
+    },
+    {
+      "name": "async1",
+      "dir": "24_async",
+      "hint": "An async method hands back a Task. Getting the value out of it is what awaits."
+    },
+    {
+      "name": "async2",
+      "dir": "24_async",
+      "hint": "A fire-and-forget async call runs on its own schedule. Without an await the statement after it can run first."
+    },
+    {
+      "name": "async3",
+      "dir": "24_async",
+      "hint": "Try-finally around an await still runs its finally, but an unawaited call never reaches the catch that was written for it."
+    },
+    {
+      "name": "async4",
+      "dir": "24_async",
+      "hint": "Task.WhenAll takes the tasks and finishes when all of them do. Awaiting each in turn serializes them instead."
+    },
+    {
+      "name": "quiz1",
+      "dir": "quizzes",
+      "hint": "A method with a return type must return a value on every path it can take. Ask what happens when the condition is false."
+    },
+    {
+      "name": "quiz2",
+      "dir": "quizzes",
+      "hint": "String concatenation in a loop copies the whole string each time. The result is correct, and the amount of work is not."
+    },
+    {
+      "name": "quiz3",
+      "dir": "quizzes",
+      "hint": "Order of operations and integer division decide what a formula computes. Read the expression, not the intent."
     }
   ]
 }
