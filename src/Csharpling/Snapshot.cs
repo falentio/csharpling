@@ -58,7 +58,7 @@ internal abstract record Overlay
 
     public sealed record Final : Overlay;
 
-    public sealed record Map(Cursor Cursor) : Overlay;
+    public sealed record Map(Cursor Cursor, IReadOnlyList<MapRow>? Rows = null) : Overlay;
 
     public sealed record Jump(string Buffer) : Overlay;
 

@@ -11,7 +11,14 @@ internal sealed record Frame(
     IReadOnlyList<string> Source,
     IReadOnlyList<string> Solution,
     IReadOnlyList<string> Welcome,
-    IReadOnlyList<string> Final);
+    IReadOnlyList<string> Final)
+{
+    /// <summary>The curriculum around the current row, for the rail a full screen has room to show.</summary>
+    public IReadOnlyList<MapRow> Rail { get; init; } = [];
+
+    /// <summary>Which rail row is the current exercise. Separate from the map's cursor: they scroll apart.</summary>
+    public int RailCursor { get; init; }
+}
 
 /// <summary>
 /// The learner's block as data. <see cref="Compose"/> is pure: the same frame and width give the same
@@ -49,7 +56,7 @@ internal static class Block
         lines.Add(Line.Blank);
         lines.Add(Action(frame.Snapshot, frame.Overlay));
         lines.Add(frame.Snapshot.Note.Length == 0 ? Line.Blank : Line.Of($" {frame.Snapshot.Note}", Tone.Warn));
-        lines.Add(Keys());
+        lines.Add(Keybar());
         return [.. lines.Select(line => line.Fit(width <= 0 ? 0 : width - 1))];
     }
 
@@ -72,7 +79,7 @@ internal static class Block
         return lines;
     }
 
-    private static Line Header(Snapshot snapshot, int width)
+    public static Line Header(Snapshot snapshot, int width)
     {
         var bar = ProgressBar(snapshot);
         var chip = Chip(snapshot.Verdict);
@@ -109,13 +116,19 @@ internal static class Block
 
     private static List<Line> Body(Frame frame, int width) => frame.Overlay switch
     {
-        Overlay.Hint => Pane("hint", [frame.Snapshot.Hint], Tone.Dim, width),
+        Overlay.Hint => Pane("hint", Wrapped(frame.Snapshot.Hint, Math.Max(8, width - 2)), Tone.Dim, width),
         Overlay.Solution => Pane("solution", frame.Solution, Tone.Dim, width),
-        Overlay.Jump jump => [Line.Of($" jump to: {jump.Buffer}\u258f", Tone.Accent)],
+        Overlay.Jump jump => [Line.Of($" jump to: {jump.Buffer}" + ClosingBar, Tone.Accent)],
         Overlay.Welcome => Paragraph(frame.Welcome),
         Overlay.Final => Paragraph(frame.Final),
-        _ => Detail(frame, width),
+        _ => DetailRows(frame, width),
     };
+
+    private const string ClosingBar = "\u258f";
+
+    /// <summary>Text folded to the pane width, so a long hint scrolls inside the pane and never wraps a row.</summary>
+    private static IReadOnlyList<string> Wrapped(string text, int width) =>
+        [.. Line.Wrap(text, width, Tone.Dim).Select(line => line.PlainText)];
 
     private static List<Line> Paragraph(IReadOnlyList<string> text) =>
         [.. text.Select(line => Line.Of(line.Length == 0 ? string.Empty : $" {line}", Tone.Text))];
@@ -124,7 +137,7 @@ internal static class Block
     /// The verdict's explanation. A compile error spends its rows on the first diagnostic's source line
     /// and a caret under the column, because the column is the part a learner cannot guess.
     /// </summary>
-    private static List<Line> Detail(Frame frame, int width)
+    public static List<Line> DetailRows(Frame frame, int width)
     {
         var lines = new List<Line>();
         switch (frame.Snapshot.Verdict)
@@ -221,7 +234,7 @@ internal static class Block
     }
 
     /// <summary>The one instruction that matches the verdict. This is the learner's "what next".</summary>
-    private static Line Action(Snapshot snapshot, Overlay overlay) => overlay switch
+    public static Line Action(Snapshot snapshot, Overlay overlay) => overlay switch
     {
         Overlay.Hint => Line.Of(" press h to close the hint", Tone.Dim),
         Overlay.Solution => Line.Of(" press s to close the solution", Tone.Dim),
@@ -236,7 +249,7 @@ internal static class Block
         },
     };
 
-    private static Line Keys() => Line.Join(
+    public static Line Keybar() => Line.Join(
         new Span(" n", Tone.Strong), new Span(" next  ", Tone.Dim),
         new Span("p", Tone.Strong), new Span(" prev  ", Tone.Dim),
         new Span("l", Tone.Strong), new Span(" map  ", Tone.Dim),
