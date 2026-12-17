@@ -2,7 +2,7 @@
 using Csharpling;
 
 // TODO: this does not compile. A Task<string> is not a string.
-string text = Fetch();
+var text = await Fetch();
 
 Check.Eq(text, "loaded", "the fetch finished");
 

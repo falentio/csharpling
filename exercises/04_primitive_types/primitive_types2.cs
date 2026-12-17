@@ -2,6 +2,6 @@
 using Csharpling;
 
 // TODO: this does not compile. The type on the left cannot hold what is on the right.
-int share = 0.5;
+double share = 0.5;
 
 Check.Eq(share, 0.5, "half of a whole");

@@ -2,8 +2,8 @@
 using Csharpling;
 
 // TODO: this compiles and fails. Both operands are whole numbers, so the division is whole too.
-int passed = 7;
-int attempted = 2;
+double passed = 7;
+double attempted = 2;
 
 double rate = passed / attempted;
 

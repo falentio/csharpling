@@ -13,5 +13,9 @@ catch (IOException)
 {
     value = -1;
 }
+catch (FormatException)
+{
+    value = -1;
+}
 
 Check.Eq(value, -1, "a bad number reads as minus one");

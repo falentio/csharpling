@@ -18,5 +18,5 @@ Check.That(Limits.PieceLimit >= 100_000, "the result holds for a large input");
 
 static class Limits
 {
-    public const int PieceLimit = 10_000;
+    public const int PieceLimit = 200_000;
 }

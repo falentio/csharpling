@@ -6,6 +6,9 @@ try
 {
     Withdraw(100, 10);
 }
+catch (InvalidOperationException exception) {
+    Console.WriteLine($"Exception: {exception.Messsage}");
+}
 catch (ArgumentOutOfRangeException)
 {
     Console.WriteLine("declined");

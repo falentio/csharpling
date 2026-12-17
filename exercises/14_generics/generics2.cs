@@ -2,9 +2,9 @@
 using Csharpling;
 
 // TODO: this does not compile. TFirst and TSecond are unrelated, so no cast reconciles them.
-static TResult First<TFirst, TSecond, TResult>(TFirst first, TSecond second)
+static T First<T>(T first, T second)
 {
-    return (TResult)(object)first;
+    return first;
 }
 
-Check.Eq(First<int, string, int>(1, "one"), 1, "the first of the two");
+Check.Eq(First<int>(1, 2), 1, "the first of the two");

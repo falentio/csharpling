@@ -6,7 +6,7 @@ string status = "ok";
 
 try
 {
-    Fail();
+    await Fail();
 }
 catch (InvalidOperationException)
 {

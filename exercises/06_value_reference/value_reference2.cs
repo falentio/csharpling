@@ -9,7 +9,7 @@ Check.Eq(counter.Value, 0, "reset put the counter back to zero");
 
 void Reset(Counter target)
 {
-    target = new Counter();
+    target.Value = 0;
 }
 
 sealed class Counter

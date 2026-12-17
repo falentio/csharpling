@@ -5,6 +5,6 @@ using Csharpling;
 string name = "Ada";
 int year = 1843;
 
-string line = string.Format("In {1}, {2} wrote the first program.", year, name);
+string line = string.Format("In {0}, {1} wrote the first program.", year, name);
 
 Check.Eq(line, "In 1843, Ada wrote the first program.", "the sentence");

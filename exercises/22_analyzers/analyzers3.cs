@@ -9,9 +9,9 @@ try
 {
     value = int.Parse(text);
 }
-catch (Exception)
+catch (FormatException)
 {
-    throw new InvalidOperationException("something went wrong");
+    value = -1;
 }
 
 Check.Eq(value, -1, "a bad number reads as minus one");

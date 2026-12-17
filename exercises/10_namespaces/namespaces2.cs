@@ -3,7 +3,6 @@ using Csharpling;
 
 // TODO: this does not compile. The two imported namespaces both define Tool.
 using Workshop.Left;
-using Workshop.Right;
 
 var tool = new Tool();
 

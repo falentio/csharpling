@@ -2,7 +2,7 @@
 using Csharpling;
 
 // TODO: this does not compile. Say is not a member of Parrot, only of IAnimal.
-var parrot = new Parrot();
+IAnimal parrot = new Parrot();
 
 Check.Eq(parrot.Say(), "hello", "the parrot talks");
 

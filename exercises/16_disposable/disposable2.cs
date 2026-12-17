@@ -3,6 +3,10 @@ using Csharpling;
 
 // TODO: this compiles and fails. Opening is not the same as releasing.
 var handle = new Handle();
+using (handle)
+{
+    handle.Open();
+};
 
 Check.That(handle.Released, "the handle was released when the block ended");
 

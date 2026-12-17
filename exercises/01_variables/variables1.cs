@@ -2,7 +2,7 @@
 using Csharpling;
 
 // TODO: this does not compile. The declaration has no value to take a type from.
-var answer;
+Int128 answer;
 
 answer = 42;
 

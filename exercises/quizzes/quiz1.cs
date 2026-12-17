@@ -6,8 +6,9 @@ Check.Eq(Describe(5), "small", "five is small");
 
 static string Describe(int value)
 {
-    if (value < 10)
+    if (value < 6)
     {
         return "small";
     }
+    return "big";
 }

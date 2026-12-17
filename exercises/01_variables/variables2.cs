@@ -2,8 +2,8 @@
 using Csharpling;
 
 // TODO: fix the compile error. Something is used before it exists.
-Console.WriteLine(greeting);
-
 string greeting = "hello";
+
+Console.WriteLine(greeting);
 
 Check.Eq(greeting, "hello", "greeting should be hello");

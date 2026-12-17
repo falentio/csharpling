@@ -13,7 +13,5 @@ Check.Eq(counter, 2, "both bumps landed");
 
 void Bump()
 {
-    var current = counter;
-    together.SignalAndWait();
-    counter = current + 1;
+    Interlocked.Increment(ref counter);
 }

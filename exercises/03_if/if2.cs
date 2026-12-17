@@ -5,7 +5,7 @@ using Csharpling;
 int age = 20;
 string category = "neither";
 
-if (age >= 18 && age < 13)
+if (age >= 18 || age < 13)
 {
     category = "out of school or working";
 }

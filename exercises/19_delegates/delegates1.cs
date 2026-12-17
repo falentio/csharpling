@@ -2,7 +2,7 @@
 using Csharpling;
 
 // TODO: this does not compile. Describe returns a string and the Action has nowhere to put it.
-Action<string> describe = Describe;
+Action<string> describe = v => Describe(v);
 
 describe("hello");
 

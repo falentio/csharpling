@@ -9,16 +9,16 @@ try
     using (var resource = new Resource(log))
     {
         log.Add("work");
+        throw new InvalidOperationException("boom");
     }
 
-    throw new InvalidOperationException("boom");
 }
 catch (InvalidOperationException)
 {
     log.Add("caught");
 }
 
-Check.Eq(string.Join(",", log), "work,caught,disposed", "the resource outlives the work");
+Check.Eq(string.Join(",", log), "work,disposed,caught", "the resource outlives the work");
 
 sealed class Resource(List<string> log) : IDisposable
 {

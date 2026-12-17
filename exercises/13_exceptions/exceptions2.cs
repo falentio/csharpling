@@ -11,6 +11,7 @@ try
 }
 catch (FormatException)
 {
+    status = "failed";
 }
 
 Check.Eq(status, "failed", "a bad number is recorded as failed");

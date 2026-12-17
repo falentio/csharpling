@@ -3,7 +3,7 @@ using Csharpling;
 
 // TODO: this compiles and fails. Nothing waits for the write to finish.
 var log = new List<string>();
-Record(log);
+await Record(log);
 
 Check.Eq(log.Count, 1, "the write already happened");
 

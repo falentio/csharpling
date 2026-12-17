@@ -2,8 +2,7 @@
 using Csharpling;
 
 // TODO: this does not compile. The property is init-only.
-var point = new Point { X = 1, Y = 2 };
-point.X = 5;
+var point = new Point { X = 5, Y = 2 };
 
 Check.Eq(point.X, 5, "the point moved");
 

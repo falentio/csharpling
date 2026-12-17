@@ -13,5 +13,5 @@ interface IAnimal
 
 sealed class Dog : IAnimal
 {
-    public string Bark() => "woof";
+    public string Speak() => "woof";
 }

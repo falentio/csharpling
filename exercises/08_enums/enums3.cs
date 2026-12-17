@@ -8,6 +8,8 @@ string instruction = colour switch
 {
     Colour.Red => "stop",
     Colour.Amber => "wait",
+    Colour.Green => "go",
+    _ => throw new ArgumentOutOfRangeException(nameof(colour)),
 };
 
 Check.Eq(instruction, "go", "green means go");

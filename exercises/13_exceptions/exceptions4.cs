@@ -7,6 +7,7 @@ string log = "";
 try
 {
     log += "try ";
+    throw new InvalidOperationException();
 }
 catch (InvalidOperationException)
 {

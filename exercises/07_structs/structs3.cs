@@ -7,9 +7,4 @@ var right = new Money(5, "EUR");
 
 Check.That(left == right, "five euros is five euros");
 
-sealed class Money(int amount, string currency)
-{
-    public int Amount { get; } = amount;
-
-    public string Currency { get; } = currency;
-}
+sealed record Money(int Amount, string Currency);

@@ -4,7 +4,7 @@ using Csharpling;
 // TODO: this does not compile. Look at the operator inside the if.
 int temperature = 30;
 
-if (temperature = 30)
+if (temperature == 30)
 {
     Console.WriteLine("it is warm");
 }

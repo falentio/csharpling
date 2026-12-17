@@ -9,6 +9,7 @@ Check.Eq(animal.Legs, 8, "a spider has eight legs");
 interface IAnimal
 {
     string Name { get; }
+    int Legs { get; }
 }
 
 sealed class Spider : IAnimal

@@ -9,11 +9,11 @@ using (var connection = new Connection())
 
 Check.That(true, "the connection opened and closed");
 
-sealed class Connection
+sealed class Connection : IDisposable
 {
     public string Name => "db";
 
-    public void Close()
+    public void Dispose()
     {
     }
 }

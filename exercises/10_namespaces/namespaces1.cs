@@ -2,7 +2,7 @@
 using Csharpling;
 
 // TODO: this does not compile. The type lives in a namespace nobody imported.
-var stamp = new Clock();
+var stamp = new Workshop.Clock();
 
 Check.Eq(stamp.Now().Year, 2024, "the stamp is from 2024");
 

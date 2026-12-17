@@ -5,13 +5,12 @@ using Csharpling;
 int score = 95;
 string grade = "";
 
-if (score >= 60)
-{
-    grade = "pass";
-}
-else if (score >= 90)
+if (score >= 90)
 {
     grade = "distinction";
+} else if (score >= 60)
+{
+    grade = "pass";
 }
 
 Check.Eq(grade, "distinction", "95 out of 100 is a distinction");

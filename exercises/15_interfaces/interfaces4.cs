@@ -13,5 +13,4 @@ interface IAnimal
 
 sealed class Cat : IAnimal
 {
-    public string Speak() => "";
 }
